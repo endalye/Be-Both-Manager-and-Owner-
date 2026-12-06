@@ -58,5 +58,5 @@ export interface SprintWeek {
   deliverables: string[];
 }
 
-export type AppView = 'overview' | 'chapters' | 'actions' | 'appendices' | 'roadmap';
+export type AppView = 'overview' | 'chapters' | 'actions' | 'appendices' | 'roadmap' | 'accounting';
 export type BookLanguage = 'am' | 'en';

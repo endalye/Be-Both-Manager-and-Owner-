@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AccountingLabView } from './components/AccountingLabView';
 import { ActionPlanView } from './components/ActionPlanView';
 import { AppendicesView } from './components/AppendicesView';
 import { ChapterReaderView } from './components/ChapterReaderView';
@@ -96,6 +97,7 @@ export default function App() {
             onSelectChapter={handleOpenChapter}
             onOpenAppendices={handleOpenAppendices}
             onOpenRoadmap={() => setView('roadmap')}
+            onOpenAccounting={() => setView('accounting')}
           />
         ) : null}
 
@@ -115,6 +117,15 @@ export default function App() {
             theme={theme}
             onToggleTheme={toggleTheme}
             onOpenSearch={() => setSearchOpen(true)}
+            onOpenAccounting={() => setView('accounting')}
+          />
+        ) : null}
+
+        {view === 'accounting' ? (
+          <AccountingLabView
+            language={language}
+            onOpenChapter={handleOpenChapter}
+            onOpenAppendix={(appId) => handleOpenAppendices(appId)}
           />
         ) : null}
 

@@ -13,6 +13,7 @@ const NAV_ITEMS: Record<BookLanguage, { id: AppView; label: string }[]> = {
   am: [
     { id: 'overview', label: 'አጠቃላይ እይታ' },
     { id: 'chapters', label: 'ምዕራፎች' },
+    { id: 'accounting', label: 'የሂሳብ መለማመጃ' },
     { id: 'actions', label: 'የተግባር ዕቅድ' },
     { id: 'appendices', label: 'አባሪዎች' },
     { id: 'roadmap', label: 'የ90 ቀን ዕቅድ' },
@@ -20,6 +21,7 @@ const NAV_ITEMS: Record<BookLanguage, { id: AppView; label: string }[]> = {
   en: [
     { id: 'overview', label: 'Overview' },
     { id: 'chapters', label: 'Chapters' },
+    { id: 'accounting', label: 'Accounting' },
     { id: 'actions', label: 'Action Plan' },
     { id: 'appendices', label: 'Appendices' },
     { id: 'roadmap', label: '90-Day Plan' },
@@ -40,7 +42,7 @@ export function TopBar({
 
   return (
     <header className="no-print sticky top-0 z-30 border-b border-[#DCE1E7] bg-[#F8F9FA]/95 backdrop-blur-sm dark:border-[#27313D] dark:bg-[#11161C]/95">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 sm:gap-8 px-4 py-3.5 sm:px-8">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 sm:gap-6 px-4 py-3.5 sm:px-8">
         <button
           type="button"
           onClick={() => onNavigate('overview')}
@@ -51,7 +53,7 @@ export function TopBar({
 
         <nav
           aria-label={language === 'am' ? 'ዋና ክፍሎች' : 'Primary navigation'}
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-7"
         >
           {navItems.map((item) => {
             const isActive = currentView === item.id;

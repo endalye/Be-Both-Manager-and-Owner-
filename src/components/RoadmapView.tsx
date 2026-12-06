@@ -165,60 +165,60 @@ export function RoadmapView({
           </div>
           <div>
             <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
-              {isAm ? 'የኢትዮጵያ ተቋማትና ነጻ ኮርሶች' : 'Global & Open Learning Resources'}
+              {isAm ? 'የኢትዮጵያ ተቋማትና ነጻ ኮርሶች' : 'Online (Free)'}
             </h3>
             <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
               <li>
                 {isAm
                   ? 'የኢትዮጵያ ንግድና ዘርፍ ማኅበራት ምክር ቤት (ECCSA)'
-                  : 'International Chambers of Commerce & Trade Associations'}
+                  : 'YouTube: Lectures from Harvard Business School, Stanford, MIT'}
               </li>
               <li>
                 {isAm
                   ? 'የኢትዮጵያ ኢንተርፕራይዝ ልማት (EED) እና DBE SME ሥልጠናዎች'
-                  : 'IFC SME Toolkit & World Bank Enterprise Resources'}
+                  : 'Coursera: Financial Accounting (Wharton), Operations Management (Penn)'}
               </li>
               <li>
                 {isAm
                   ? 'የAABE የIFRS መመሪያዎችና የገቢዎች ሚኒስቴር (MOR)'
-                  : 'IFRS Foundation & OECD Corporate Governance Guides'}
+                  : 'Khan Academy: Accounting and finance basics'}
               </li>
               <li>
                 {isAm
                   ? 'ዩቲዩብ (YouTube)፦ የሃርቫርድ፣ ስታንፎርድና MIT ገለጻዎች'
-                  : 'YouTube: Harvard, Stanford & MIT lectures'}
+                  : 'SBA.gov: Business planning, loans, disaster assistance (US)'}
               </li>
               <li>
                 {isAm
                   ? 'ኮርሴራ (Coursera) እና ካን አካዳሚ (Khan Academy)'
-                  : 'Coursera, edX & Khan Academy'}
+                  : 'Local chambers of commerce & industry associations'}
               </li>
             </ul>
           </div>
           <div>
             <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
-              {isAm ? 'ተግባራዊ ሶፍትዌሮች' : 'Practical Software'}
+              {isAm ? 'ተግባራዊ ሶፍትዌሮች' : 'Software (Free / Affordable)'}
             </h3>
             <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
               <li>
                 {isAm
                   ? 'Peachtree / Sage 50 እና QuickBooks — የሂሳብ አያያዝ'
-                  : 'QuickBooks, Xero & Sage — Cloud accounting'}
+                  : 'Wave — Free accounting software for small businesses'}
               </li>
               <li>
                 {isAm
                   ? 'Wave / Zoho Books — ተመጣጣኝ የደመና ሂሳብ አያያዝ'
-                  : 'Wave / Zoho Books — Small-business bookkeeping'}
+                  : 'Zoho Books — Affordable cloud accounting'}
               </li>
               <li>
                 {isAm
                   ? 'Trello / Asana — የተግባርና ፕሮጀክት ሰሌዳዎች'
-                  : 'Trello / Asana — Task & project boards'}
+                  : 'Trello / Asana — Project management'}
               </li>
               <li>
                 {isAm
                   ? 'Telegram / Google Workspace — ተግባቦትና ሰነዶች'
-                  : 'Slack / Google Workspace — Team comms & docs'}
+                  : 'Google Workspace — Email, docs, spreadsheets'}
               </li>
             </ul>
           </div>

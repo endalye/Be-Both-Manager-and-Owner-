@@ -29,6 +29,7 @@ interface ChapterReaderViewProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenSearch: () => void;
+  onOpenAccounting: () => void;
 }
 
 function renderSegments(segments: TextSegment[]) {
@@ -161,6 +162,7 @@ export function ChapterReaderView({
   theme,
   onToggleTheme,
   onOpenSearch,
+  onOpenAccounting,
 }: ChapterReaderViewProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const { parts: bookParts, chapters: allChapters } = getBookData(language);
@@ -384,6 +386,32 @@ export function ChapterReaderView({
                 return renderBlock(block, idx, isFirstP);
               })}
             </div>
+
+            {chapter.number === 11 ||
+            chapter.number === 12 ||
+            chapter.number === 13 ||
+            chapter.number === 19 ? (
+              <div className="no-print mt-8 flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#DCE1E7] bg-[#F1F3F5] px-5 py-4 dark:border-[#27313D] dark:bg-[#181F27]">
+                <div>
+                  <div className="text-xs font-semibold text-[#1E3A8A] dark:text-[#93C5FD]">
+                    {isAm ? 'ተግባራዊ የሂሳብ መለማመጃ' : 'Interactive Companion Lab'}
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4B5563] dark:text-[#9AA8B4]">
+                    {isAm
+                      ? 'የሂሳብ እኩልታን፣ ዴቢት/ክሬዲትን፣ የጥሬ ገንዘብ እና የአክሩዋል ልዩነትን እና 8ቱን የሂሳብ ደረጃዎች በተግባር ይሞክሩ።'
+                      : 'Practice the Accounting Equation, Debits & Credits, Cash vs. Accrual timing, and the 8-Step Accounting Cycle interactively.'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenAccounting}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-[#1E3A8A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#172E6E] dark:bg-[#93C5FD] dark:text-[#11161C] whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>{isAm ? 'የሂሳብ መለማመጃውን ክፈት' : 'Open Accounting Lab'}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ) : null}
 
             <section
               aria-label={isAm ? 'ይህን አሁን ያድርጉ የተግባር ዝርዝር' : 'Do This Now Action Checklist'}

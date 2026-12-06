@@ -24,6 +24,7 @@ interface OverviewViewProps {
   onSelectChapter: (chapterNumber: number) => void;
   onOpenAppendices: (appendixId?: string) => void;
   onOpenRoadmap: () => void;
+  onOpenAccounting: () => void;
 }
 
 export function OverviewView({
@@ -41,6 +42,7 @@ export function OverviewView({
   onSelectChapter,
   onOpenAppendices,
   onOpenRoadmap,
+  onOpenAccounting,
 }: OverviewViewProps) {
   const { meta, parts, chapters: allChapters, appendices } = getBookData(language);
   const resumeChapter = allChapters.find((c) => c.number === activeChapter) ?? allChapters[0];
@@ -174,6 +176,14 @@ export function OverviewView({
                 className="inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-4 py-3 text-sm font-medium text-[#182026] hover:border-[#1E3A8A] hover:text-[#1E3A8A] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{isAm ? 'የ90 ቀን ዕቅድ ክፈት' : 'Open 90-Day Plan'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenAccounting}
+                className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-[#1E3A8A] underline underline-offset-4 hover:text-[#172E6E] dark:text-[#93C5FD] dark:hover:text-[#BFDBFE] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>{isAm ? 'የሂሳብ አያያዝ መለማመጃ' : 'Financial Accounting Lab'}</span>
               </button>
             </div>
           </div>
