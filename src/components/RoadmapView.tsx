@@ -1,0 +1,229 @@
+import { ArrowRight, Check } from 'lucide-react';
+import { getActionId, getBookData } from '../data/book';
+import type { BookLanguage } from '../types/book';
+
+interface RoadmapViewProps {
+  language: BookLanguage;
+  readChapters: Record<number, boolean>;
+  completedActions: Record<string, boolean>;
+  onOpenChapter: (chapterNumber: number) => void;
+  onOpenActions: () => void;
+}
+
+export function RoadmapView({
+  language,
+  readChapters,
+  completedActions,
+  onOpenChapter,
+  onOpenActions,
+}: RoadmapViewProps) {
+  const { chapters: allChapters, sprints } = getBookData(language);
+  const isAm = language === 'am';
+
+  return (
+    <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-8">
+      <header className="border-b border-[#DCE1E7] pb-6 dark:border-[#27313D]">
+        <p className="text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8]">
+          {isAm ? 'ምዕራፍ 26 · የትግበራ መርሐ ግብር' : 'Chapter 26 · Implementation Curriculum'}
+        </p>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="font-serif text-3xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+              {isAm ? 'የ90 ቀናት የጥናትና ትግበራ መርሐ ግብር' : '90-Day Study & Implementation Roadmap'}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-sm text-[#4B5563] dark:text-[#9AA8B4]">
+              {isAm
+                ? 'በዘጠና ቀናት ውስጥ እያንዳንዱን ዋና የአስተሳሰብ፣ የድርጅት፣ የሰው ኃይል፣ የፋይናንስ እና የሥራ ማስኬጃ ሥርዓት ለመዘርጋት የተነደፉ ስድስት ባለ ሁለት ሳምንት ምዕራፎች።'
+                : 'Six two-week sprints designed to install every core mindset, organizational, people, financial, and operational system across ninety days.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenActions}
+            className="no-print inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-4 py-2 text-xs font-semibold text-[#182026] hover:border-[#1E3A8A] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <span>{isAm ? 'ዋና የተግባር ዕቅድ ክፈት' : 'Open Master Action Plan'}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </header>
+
+      <div className="mt-8 space-y-6">
+        {sprints.map((sprint, idx) => {
+          const sprintChapters = allChapters.filter((ch) =>
+            sprint.chapterNumbers.includes(ch.number),
+          );
+          const chaptersDone = sprintChapters.filter((ch) => readChapters[ch.number]).length;
+          const totalActions = sprintChapters.reduce(
+            (sum, ch) => sum + ch.doThisNow.length,
+            0,
+          );
+          const doneActions = sprintChapters.reduce(
+            (sum, ch) =>
+              sum +
+              ch.doThisNow.filter((_, i) => completedActions[getActionId(ch.number, i)])
+                .length,
+            0,
+          );
+
+          return (
+            <section
+              key={sprint.id}
+              className="rounded-md border border-[#DCE1E7] bg-white p-6 dark:border-[#27313D] dark:bg-[#181F27]"
+            >
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                <div className="lg:col-span-5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8] tabular-nums">
+                    <span className="font-mono">0{idx + 1}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{sprint.weeksLabel}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {chaptersDone}/{sprintChapters.length}{' '}
+                      {isAm ? 'ምዕራፎች' : 'chapters'}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {doneActions}/{totalActions} {isAm ? 'ተግባራት' : 'actions'}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 font-serif text-2xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+                    {sprint.focus}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563] dark:text-[#9AA8B4]">
+                    {sprint.summary}
+                  </p>
+
+                  <div className="mt-4 space-y-1.5">
+                    {sprintChapters.map((ch) => {
+                      const isRead = Boolean(readChapters[ch.number]);
+                      return (
+                        <button
+                          key={ch.id}
+                          type="button"
+                          onClick={() => onOpenChapter(ch.number)}
+                          className="flex w-full items-center justify-between gap-2 rounded border border-[#E6EAEF] px-3 py-2 text-left text-xs hover:border-[#1E3A8A] dark:border-[#232C36] dark:hover:border-[#93C5FD] transition-colors cursor-pointer"
+                        >
+                          <span className="truncate font-medium text-[#182026] dark:text-[#E6ECF2]">
+                            {isAm ? `ምዕራፍ ${ch.number}፦` : `Ch. ${ch.number}:`} {ch.title}
+                          </span>
+                          {isRead ? (
+                            <Check className="h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#6EE7B7]" />
+                          ) : (
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8E9BA8]" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7 border-t border-[#ECEFF3] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 dark:border-[#232C36]">
+                  <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+                    {isAm ? 'ዋና የሚፈጸሙ ውጤቶች' : 'Core Deliverables'}
+                  </h3>
+                  <ol className="mt-3 space-y-2.5">
+                    {sprint.deliverables.map((item, i) => (
+                      <li
+                        key={i}
+                        className="flex items-baseline gap-2.5 text-sm leading-relaxed text-[#26313C] dark:text-[#CFD8E3]"
+                      >
+                        <span className="font-mono text-xs text-[#5A6775] dark:text-[#8E9BA8] tabular-nums shrink-0">
+                          {i + 1}.
+                        </span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Free Resources Reference */}
+      <section className="mt-12 rounded-md border border-[#DCE1E7] bg-white p-6 dark:border-[#27313D] dark:bg-[#181F27]">
+        <h2 className="font-serif text-xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+          {isAm
+            ? 'የሚመከሩ የራስ-ትምህርት መጻሕፍትና መሣሪያዎች (ምዕራፍ 26.2)'
+            : 'Recommended Self-Study Books & Practical Tools (Section 26.2)'}
+        </h2>
+        <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div>
+            <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+              {isAm ? 'መጻሕፍት' : 'Books'}
+            </h3>
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
+              <li><em>The E-Myth Revisited</em> — Michael Gerber</li>
+              <li><em>The Great CEO Within</em> — Matt Mochary</li>
+              <li><em>Financial Intelligence</em> — Berman &amp; Knight</li>
+              <li><em>The Lean Startup</em> — Eric Ries</li>
+              <li><em>Good to Great</em> — Jim Collins</li>
+              <li><em>Work Rules!</em> — Laszlo Bock</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+              {isAm ? 'የኢትዮጵያ ተቋማትና ነጻ ኮርሶች' : 'Global & Open Learning Resources'}
+            </h3>
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
+              <li>
+                {isAm
+                  ? 'የኢትዮጵያ ንግድና ዘርፍ ማኅበራት ምክር ቤት (ECCSA)'
+                  : 'International Chambers of Commerce & Trade Associations'}
+              </li>
+              <li>
+                {isAm
+                  ? 'የኢትዮጵያ ኢንተርፕራይዝ ልማት (EED) እና DBE SME ሥልጠናዎች'
+                  : 'IFC SME Toolkit & World Bank Enterprise Resources'}
+              </li>
+              <li>
+                {isAm
+                  ? 'የAABE የIFRS መመሪያዎችና የገቢዎች ሚኒስቴር (MOR)'
+                  : 'IFRS Foundation & OECD Corporate Governance Guides'}
+              </li>
+              <li>
+                {isAm
+                  ? 'ዩቲዩብ (YouTube)፦ የሃርቫርድ፣ ስታንፎርድና MIT ገለጻዎች'
+                  : 'YouTube: Harvard, Stanford & MIT lectures'}
+              </li>
+              <li>
+                {isAm
+                  ? 'ኮርሴራ (Coursera) እና ካን አካዳሚ (Khan Academy)'
+                  : 'Coursera, edX & Khan Academy'}
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+              {isAm ? 'ተግባራዊ ሶፍትዌሮች' : 'Practical Software'}
+            </h3>
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
+              <li>
+                {isAm
+                  ? 'Peachtree / Sage 50 እና QuickBooks — የሂሳብ አያያዝ'
+                  : 'QuickBooks, Xero & Sage — Cloud accounting'}
+              </li>
+              <li>
+                {isAm
+                  ? 'Wave / Zoho Books — ተመጣጣኝ የደመና ሂሳብ አያያዝ'
+                  : 'Wave / Zoho Books — Small-business bookkeeping'}
+              </li>
+              <li>
+                {isAm
+                  ? 'Trello / Asana — የተግባርና ፕሮጀክት ሰሌዳዎች'
+                  : 'Trello / Asana — Task & project boards'}
+              </li>
+              <li>
+                {isAm
+                  ? 'Telegram / Google Workspace — ተግባቦትና ሰነዶች'
+                  : 'Slack / Google Workspace — Team comms & docs'}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
