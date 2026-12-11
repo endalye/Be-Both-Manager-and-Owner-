@@ -21,7 +21,7 @@ export function EditorialImage({
   return (
     <figure className={className}>
       <div
-        className={`relative overflow-hidden border border-[#DCE1E7] dark:border-[#27313D] bg-[#EEF1F4] dark:bg-[#181F27] ${aspectClassName}`}
+        className={`relative overflow-hidden rounded-[10px] border border-slate-200 bg-slate-100 dark:border-white/[0.08] dark:bg-[#141518] ${aspectClassName}`}
       >
         {!failed ? (
           <img
@@ -32,14 +32,14 @@ export function EditorialImage({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center bg-gradient-to-br from-[#F1F3F5] to-[#E3E8EE] dark:from-[#181F27] dark:to-[#11161C]">
-            <BookOpen className="h-7 w-7 text-[#5A6775] dark:text-[#8E9BA8]" strokeWidth={1.5} />
-            <p className="max-w-xs text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8]">{alt}</p>
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center bg-slate-100 dark:bg-[#141518]">
+            <BookOpen className="h-7 w-7 text-[#64748B] dark:text-[#5C616B]" strokeWidth={1.5} />
+            <p className="max-w-xs text-xs font-medium text-[#475569] dark:text-[#8A8F98]">{alt}</p>
           </div>
         )}
       </div>
       {caption ? (
-        <figcaption className="mt-2 font-serif text-xs italic text-[#5A6775] dark:text-[#8E9BA8]">
+        <figcaption className="mt-2.5 text-xs text-[#64748B] dark:text-[#8A8F98]">
           {caption}
         </figcaption>
       ) : null}

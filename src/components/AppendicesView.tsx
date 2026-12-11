@@ -74,7 +74,7 @@ interface ThinkingDayNotes {
   evening: string;
 }
 
-interface TemplatesData {
+export interface TemplatesData {
   dashboard: DashboardRow[];
   cashWeeks: CashWeekRow[];
   monthlyChecklist: boolean[];
@@ -352,7 +352,7 @@ const DEFAULT_TEMPLATES_EN: TemplatesData = {
   },
 };
 
-const MONTHLY_CHECKLIST_AM = [
+export const MONTHLY_CHECKLIST_AM = [
   'የትርፍና ኪሳራ መግለጫውን (P&L) ከበጀትና ካለፈው ወር ጋር ገምግም',
   'የገንዘብ ፍሰት መግለጫውን (Cash flow statement) ገምግም',
   'የሀብትና ዕዳ መግለጫውን (Balance sheet) ገምግም',
@@ -367,7 +367,7 @@ const MONTHLY_CHECKLIST_AM = [
   'የክትትል ቀጠሮ ያዝ',
 ];
 
-const MONTHLY_CHECKLIST_EN = [
+export const MONTHLY_CHECKLIST_EN = [
   'Review P&L vs. budget and prior month',
   'Review cash flow statement',
   'Review balance sheet',
@@ -386,7 +386,7 @@ function getDefaultTemplates(lang: BookLanguage): TemplatesData {
   return lang === 'en' ? DEFAULT_TEMPLATES_EN : DEFAULT_TEMPLATES_AM;
 }
 
-function loadTemplates(lang: BookLanguage): TemplatesData {
+export function loadTemplates(lang: BookLanguage): TemplatesData {
   const defaults = getDefaultTemplates(lang);
   try {
     const raw = localStorage.getItem(STORAGE_KEYS[lang]);
@@ -717,44 +717,46 @@ export function AppendicesView({
   return (
     <div className="mx-auto max-w-[1320px] px-4 py-8 sm:px-8 sm:py-10">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        <aside className="no-print lg:col-span-3">
-          <div className="border-b border-[#DCE1E7] pb-3 mb-3 dark:border-[#27313D]">
-            <p className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
-              {isEn ? 'Appendices A–J' : 'አባሪዎች ሀ–በ (A–J)'}
-            </p>
-            <h2 className="mt-1 font-serif text-xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
-              {isEn ? 'Working Templates' : 'የሥራ ቅጾች'}
-            </h2>
-          </div>
+        <aside className="lg:col-span-3">
+          <div className="rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+            <div className="border-b border-slate-200 pb-3 mb-3 dark:border-white/[0.08]">
+              <p className="font-mono text-xs font-medium text-[#64748B] dark:text-[#5C616B]">
+                {isEn ? 'Appendices A–J' : 'አባሪዎች ሀ–በ (A–J)'}
+              </p>
+              <h2 className="mt-1 text-lg font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+                {isEn ? 'Working Templates' : 'የሥራ ቅጾች'}
+              </h2>
+            </div>
 
-          <div className="space-y-1">
-            {appendices.map((app) => {
-              const active = app.id === selectedId;
-              return (
-                <button
-                  key={app.id}
-                  type="button"
-                  onClick={() => setSelectedId(app.id)}
-                  className={`flex w-full items-baseline gap-2.5 rounded px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#E9EEF7] font-semibold text-[#1E3A8A] dark:bg-[#1C2838] dark:text-[#93C5FD]'
-                      : 'text-[#374151] hover:bg-[#EEF1F4] dark:text-[#B8C4D0] dark:hover:bg-[#181F27]'
-                  }`}
-                >
-                  <span className="text-[11px] shrink-0 text-[#5A6775] dark:text-[#8E9BA8]">
-                    {app.letter}.
-                  </span>
-                  <span className="truncate">{app.shortTitle}</span>
-                </button>
-              );
-            })}
+            <div className="space-y-1">
+              {appendices.map((app) => {
+                const active = app.id === selectedId;
+                return (
+                  <button
+                    key={app.id}
+                    type="button"
+                    onClick={() => setSelectedId(app.id)}
+                    className={`flex w-full items-baseline gap-2.5 rounded-[8px] px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
+                      active
+                        ? 'border border-[#8B5CF6]/32 bg-[#8B5CF6]/14 font-semibold text-[#7C3AED] dark:text-[#A78BFA]'
+                        : 'border border-transparent text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] dark:text-[#8A8F98] dark:hover:bg-[#141518] dark:hover:text-[#F7F8F8]'
+                    }`}
+                  >
+                    <span className="font-mono text-[11px] shrink-0 text-[#64748B] dark:text-[#5C616B]">
+                      {app.letter}.
+                    </span>
+                    <span className="truncate">{app.shortTitle}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </aside>
 
         <main className="lg:col-span-9">
-          <header className="border-b border-[#DCE1E7] pb-5 dark:border-[#27313D]">
+          <header className="border-b border-slate-200 pb-5 dark:border-white/[0.08]">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8]">
+              <div className="font-mono text-xs font-medium text-[#64748B] dark:text-[#5C616B]">
                 {isEn
                   ? `Interactive Template · Linked to Chapter ${activeInfo.relatedChapter}`
                   : `ተግባራዊ ቅጽ · ከምዕራፍ ${activeInfo.relatedChapter} ጋር የተያያዘ`}
@@ -762,7 +764,7 @@ export function AppendicesView({
               <button
                 type="button"
                 onClick={() => onOpenChapter(activeInfo.relatedChapter)}
-                className="no-print inline-flex items-center gap-1.5 text-xs font-medium text-[#1E3A8A] hover:underline dark:text-[#93C5FD] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5E6AD2] hover:text-[#6E79E0] dark:text-[#A78BFA] cursor-pointer"
               >
                 <span>
                   {isEn
@@ -772,18 +774,18 @@ export function AppendicesView({
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
-            <h1 className="mt-2 font-serif text-2xl font-semibold text-[#182026] sm:text-3xl dark:text-[#E6ECF2]">
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F172A] sm:text-3xl dark:text-[#F7F8F8]">
               {activeInfo.title}
             </h1>
-            <p className="mt-2 text-sm text-[#4B5563] dark:text-[#9AA8B4]">
+            <p className="mt-2 text-sm text-[#475569] dark:text-[#8A8F98]">
               {activeInfo.summary}
             </p>
 
-            <div className="no-print mt-4 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleExportActive}
-                className="inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-3.5 py-1.5 text-xs font-medium text-[#182026] hover:border-[#1E3A8A] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-[8px] bg-[#5E6AD2] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#6E79E0] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>{isEn ? 'Download CSV' : 'CSV አውርድ'}</span>
@@ -791,7 +793,7 @@ export function AppendicesView({
               <button
                 type="button"
                 onClick={handleResetActive}
-                className="inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-3.5 py-1.5 text-xs font-medium text-[#4B5563] hover:text-[#182026] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#9AA8B4] dark:hover:text-[#E6ECF2] cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 rounded-[8px] border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-[#475569] hover:border-slate-300 hover:text-[#0F172A] dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#8A8F98] dark:hover:border-white/[0.16] dark:hover:text-[#F7F8F8] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>{isEn ? 'Reset Template' : 'ቅጹን ዳግም አስጀምር'}</span>
@@ -801,27 +803,27 @@ export function AppendicesView({
 
           <div className="mt-6">
             {selectedId === 'app-a' ? (
-              <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+              <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                    <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Metric' : 'መለኪያ (Metric)'}
                       </th>
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Target' : 'ዒላማ (Target)'}
                       </th>
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Actual' : 'ተጨባጭ (Actual)'}
                       </th>
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Status' : 'ሁኔታ (Status)'}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                  <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                     {data.dashboard.map((row, idx) => (
-                      <tr key={idx}>
+                      <tr key={idx} className="hover:bg-slate-50/70 dark:hover:bg-[#1C1E24]/50">
                         <td className="px-4 py-2.5">
                           <input
                             type="text"
@@ -831,7 +833,7 @@ export function AppendicesView({
                               next[idx] = { ...row, metric: e.target.value };
                               setData({ ...data, dashboard: next });
                             }}
-                            className="w-full bg-transparent font-medium text-[#182026] focus:outline-none dark:text-[#E6ECF2]"
+                            className="w-full bg-transparent font-medium text-[#0F172A] focus:outline-none dark:text-[#F7F8F8]"
                           />
                         </td>
                         <td className="px-4 py-2.5">
@@ -844,7 +846,7 @@ export function AppendicesView({
                               next[idx] = { ...row, target: e.target.value };
                               setData({ ...data, dashboard: next });
                             }}
-                            className="w-full bg-transparent font-mono text-xs text-[#26313C] tabular-nums focus:outline-none dark:text-[#CFD8E3]"
+                            className="w-full bg-transparent font-mono text-xs text-[#334155] tabular-nums focus:outline-none dark:text-[#C8CDD5]"
                           />
                         </td>
                         <td className="px-4 py-2.5">
@@ -857,7 +859,7 @@ export function AppendicesView({
                               next[idx] = { ...row, actual: e.target.value };
                               setData({ ...data, dashboard: next });
                             }}
-                            className="w-full rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 font-mono text-xs tabular-nums text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                            className="w-full rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                           />
                         </td>
                         <td className="px-4 py-2.5">
@@ -868,7 +870,7 @@ export function AppendicesView({
                               next[idx] = { ...row, status: e.target.value };
                               setData({ ...data, dashboard: next });
                             }}
-                            className="rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                            className="rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                           >
                             {dashboardStatusOptions.map((opt) => (
                               <option key={opt} value={opt}>
@@ -886,41 +888,41 @@ export function AppendicesView({
 
             {selectedId === 'app-b' ? (
               <div className="space-y-4">
-                <p className="text-xs text-[#5A6775] dark:text-[#8E9BA8]">
+                <p className="text-xs text-[#64748B] dark:text-[#8A8F98]">
                   {isEn
                     ? 'Enter your opening cash for Week 1 plus projected Cash In and Cash Out for each week. Net Flow and Closing Cash update automatically.'
                     : 'ለሳምንት 1 የመክፈቻ ጥሬ ገንዘብ እንዲሁም ለእያንዳንዱ ሳምንት ገቢና ወጪ ጥሬ ገንዘብ ያስገቡ። የተጣራ ፍሰት (Net Flow) እና መዝጊያ ጥሬ ገንዘብ (Closing Cash) በራስ-ሰር ይሰላሉ።'}
                 </p>
-                <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+                <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Week' : 'ሳምንት'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Opening' : 'መክፈቻ (Opening)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Cash In' : 'ገቢ (Cash In)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Cash Out' : 'ወጪ (Cash Out)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Net Flow' : 'የተጣራ ፍሰት (Net)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Closing' : 'መዝጊያ (Closing)'}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                       {data.cashWeeks.map((row, idx) => {
                         const calc = computedCashWeeks[idx];
                         return (
-                          <tr key={row.week}>
-                            <td className="px-4 py-2 font-mono text-xs font-semibold tabular-nums">
+                          <tr key={row.week} className="hover:bg-slate-50/70 dark:hover:bg-[#1C1E24]/50">
+                            <td className="px-4 py-2 font-mono text-xs font-semibold text-[#0F172A] dark:text-[#F7F8F8] tabular-nums">
                               {isEn ? `Week ${row.week}` : `ሳምንት ${row.week}`}
                             </td>
                             <td className="px-4 py-2">
@@ -933,10 +935,10 @@ export function AppendicesView({
                                     next[idx] = { ...row, opening: e.target.value };
                                     setData({ ...data, cashWeeks: next });
                                   }}
-                                  className="w-28 rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 font-mono text-xs tabular-nums text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                  className="w-28 rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                                 />
                               ) : (
-                                <span className="font-mono text-xs text-[#5A6775] tabular-nums dark:text-[#9AA8B4]">
+                                <span className="font-mono text-xs text-[#64748B] tabular-nums dark:text-[#8A8F98]">
                                   {formatMoney(calc.opening, language)}
                                 </span>
                               )}
@@ -951,7 +953,7 @@ export function AppendicesView({
                                   next[idx] = { ...row, cashIn: e.target.value };
                                   setData({ ...data, cashWeeks: next });
                                 }}
-                                className="w-28 rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 font-mono text-xs tabular-nums text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="w-28 rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               />
                             </td>
                             <td className="px-4 py-2">
@@ -964,14 +966,14 @@ export function AppendicesView({
                                   next[idx] = { ...row, cashOut: e.target.value };
                                   setData({ ...data, cashWeeks: next });
                                 }}
-                                className="w-28 rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 font-mono text-xs tabular-nums text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="w-28 rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               />
                             </td>
                             <td
                               className={`px-4 py-2 font-mono text-xs font-medium tabular-nums ${
                                 calc.net < 0
-                                  ? 'text-[#991B1B] dark:text-[#FCA5A5]'
-                                  : 'text-[#14532D] dark:text-[#86EFAC]'
+                                  ? 'text-[#D97706] dark:text-[#FBBF24]'
+                                  : 'text-[#059669] dark:text-[#34D399]'
                               }`}
                             >
                               {calc.net > 0
@@ -981,8 +983,8 @@ export function AppendicesView({
                             <td
                               className={`px-4 py-2 font-mono text-xs font-semibold tabular-nums ${
                                 calc.closing < 0
-                                  ? 'text-[#991B1B] dark:text-[#FCA5A5]'
-                                  : 'text-[#182026] dark:text-[#E6ECF2]'
+                                  ? 'text-[#D97706] dark:text-[#FBBF24]'
+                                  : 'text-[#0F172A] dark:text-[#F7F8F8]'
                               }`}
                             >
                               {formatMoney(calc.closing, language)}
@@ -997,17 +999,17 @@ export function AppendicesView({
             ) : null}
 
             {selectedId === 'app-c' ? (
-              <div className="rounded-md border border-[#DCE1E7] bg-white p-6 dark:border-[#27313D] dark:bg-[#181F27]">
-                <div className="mb-4 flex items-center justify-between border-b border-[#ECEFF3] pb-3 dark:border-[#232C36]">
-                  <span className="text-sm font-semibold text-[#182026] dark:text-[#E6ECF2]">
+              <div className="rounded-[10px] border border-slate-200 border-t-2 border-t-[#10B981] bg-white p-6 dark:border-white/[0.08] dark:border-t-[#10B981] dark:bg-[#141518]">
+                <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-white/[0.08]">
+                  <span className="text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
                     {isEn ? 'Monthly Financial Review Steps' : 'ወርሃዊ የፋይናንስ ግምገማ እርምጃዎች'}
                   </span>
-                  <span className="font-mono text-xs text-[#14532D] dark:text-[#6EE7B7] tabular-nums">
+                  <span className="inline-flex items-center rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 font-mono text-xs font-medium text-[#059669] dark:text-[#34D399] tabular-nums">
                     {data.monthlyChecklist.filter(Boolean).length} / 12{' '}
                     {isEn ? 'Completed' : 'ተፈጽሟል'}
                   </span>
                 </div>
-                <ul className="divide-y divide-[#F1F3F5] dark:divide-[#232C36]">
+                <ul className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                   {monthlyItems.map((item, idx) => (
                     <li key={idx} className="py-3">
                       <label className="flex cursor-pointer items-center gap-3">
@@ -1019,13 +1021,13 @@ export function AppendicesView({
                             next[idx] = !next[idx];
                             setData({ ...data, monthlyChecklist: next });
                           }}
-                          className="h-4 w-4 rounded accent-[#14532D] cursor-pointer"
+                          className="h-4 w-4 rounded accent-[#10B981] cursor-pointer"
                         />
                         <span
                           className={`text-sm ${
                             data.monthlyChecklist[idx]
-                              ? 'line-through text-[#6B7280] dark:text-[#7A8896]'
-                              : 'text-[#182026] dark:text-[#E6ECF2]'
+                              ? 'line-through text-[#64748B] dark:text-[#5C616B]'
+                              : 'text-[#0F172A] dark:text-[#F7F8F8]'
                           }`}
                         >
                           {item}
@@ -1038,31 +1040,31 @@ export function AppendicesView({
             ) : null}
 
             {selectedId === 'app-d' ? (
-              <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+              <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                    <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Deadline' : 'ቀነ-ገደብ'}
                       </th>
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Obligation' : 'ግዴታ'}
                       </th>
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Amount' : 'መጠን'}
                       </th>
-                      <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                         {isEn ? 'Status' : 'ሁኔታ'}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                  <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                     {data.payroll.map((row, idx) => (
-                      <tr key={idx}>
-                        <td className="px-4 py-2.5 font-mono text-xs font-semibold tabular-nums">
+                      <tr key={idx} className="hover:bg-slate-50/70 dark:hover:bg-[#1C1E24]/50">
+                        <td className="px-4 py-2.5 font-mono text-xs font-semibold text-[#0F172A] dark:text-[#F7F8F8] tabular-nums">
                           {row.deadline}
                         </td>
-                        <td className="px-4 py-2.5 text-[#182026] dark:text-[#E6ECF2]">
+                        <td className="px-4 py-2.5 text-[#0F172A] dark:text-[#F7F8F8]">
                           {row.obligation}
                         </td>
                         <td className="px-4 py-2.5">
@@ -1075,7 +1077,7 @@ export function AppendicesView({
                               next[idx] = { ...row, amount: e.target.value };
                               setData({ ...data, payroll: next });
                             }}
-                            className="w-32 rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 font-mono text-xs tabular-nums text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                            className="w-32 rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs tabular-nums text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                           />
                         </td>
                         <td className="px-4 py-2.5">
@@ -1086,7 +1088,7 @@ export function AppendicesView({
                               next[idx] = { ...row, status: e.target.value };
                               setData({ ...data, payroll: next });
                             }}
-                            className="rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                            className="rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                           >
                             {payrollStatusOptions.map((opt) => (
                               <option key={opt} value={opt}>
@@ -1104,11 +1106,11 @@ export function AppendicesView({
 
             {selectedId === 'app-e' ? (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#DCE1E7] bg-white p-4 dark:border-[#27313D] dark:bg-[#181F27]">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#141518]">
                   <div className="flex items-center gap-3">
                     <label
                       htmlFor="candidate-name"
-                      className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]"
+                      className="text-xs font-semibold text-[#64748B] dark:text-[#8A8F98]"
                     >
                       {isEn ? 'Candidate' : 'እጩ'}
                     </label>
@@ -1118,18 +1120,18 @@ export function AppendicesView({
                       value={data.candidateName}
                       placeholder={isEn ? 'Full name & role...' : 'ሙሉ ስምና የሥራ ድርሻ...'}
                       onChange={(e) => setData({ ...data, candidateName: e.target.value })}
-                      className="border-b border-[#DCE1E7] bg-transparent px-1 py-1 text-sm text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:text-[#E6ECF2]"
+                      className="border-b border-slate-200 bg-transparent px-1 py-1 text-sm text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:text-[#F7F8F8]"
                     />
                   </div>
-                  <div className="font-mono text-sm font-semibold tabular-nums">
+                  <div className="font-mono text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8] tabular-nums">
                     {isEn ? 'Weighted Score:' : 'ክብደታዊ ውጤት፦'} {hiringTotal.toFixed(2)} / 5.00{' '}
                     <span
                       className={
                         hiringRatedCount < 5
-                          ? 'text-[#5A6775] dark:text-[#8E9BA8]'
+                          ? 'text-[#64748B] dark:text-[#8A8F98]'
                           : hiringTotal >= 3.5
-                            ? 'text-[#14532D] dark:text-[#6EE7B7]'
-                            : 'text-[#991B1B] dark:text-[#FCA5A5]'
+                            ? 'text-[#059669] dark:text-[#34D399]'
+                            : 'text-[#D97706] dark:text-[#FBBF24]'
                       }
                     >
                       ·{' '}
@@ -1148,46 +1150,46 @@ export function AppendicesView({
                   </div>
                 </div>
 
-                <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+                <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Criterion' : 'መሥፈርት'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Weight' : 'ክብደት'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? '1 (Poor)' : '1 (ደካማ)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? '3 (Acceptable)' : '3 (ተቀባይነት ያለው)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? '5 (Excellent)' : '5 (እጅግ በጣም ጥሩ)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Score (1–5)' : 'ነጥብ (1–5)'}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                       {data.hiringScorecard.map((row, idx) => (
-                        <tr key={row.criterion}>
-                          <td className="px-4 py-2.5 font-medium text-[#182026] dark:text-[#E6ECF2]">
+                        <tr key={row.criterion} className="hover:bg-slate-50/70 dark:hover:bg-[#1C1E24]/50">
+                          <td className="px-4 py-2.5 font-medium text-[#0F172A] dark:text-[#F7F8F8]">
                             {row.criterion}
                           </td>
-                          <td className="px-4 py-2.5 font-mono text-xs tabular-nums">
+                          <td className="px-4 py-2.5 font-mono text-xs text-[#334155] dark:text-[#C8CDD5] tabular-nums">
                             {row.weight}%
                           </td>
-                          <td className="px-4 py-2.5 text-xs text-[#5A6775] dark:text-[#9AA8B4]">
+                          <td className="px-4 py-2.5 text-xs text-[#64748B] dark:text-[#8A8F98]">
                             {row.poor}
                           </td>
-                          <td className="px-4 py-2.5 text-xs text-[#5A6775] dark:text-[#9AA8B4]">
+                          <td className="px-4 py-2.5 text-xs text-[#64748B] dark:text-[#8A8F98]">
                             {row.acceptable}
                           </td>
-                          <td className="px-4 py-2.5 text-xs text-[#5A6775] dark:text-[#9AA8B4]">
+                          <td className="px-4 py-2.5 text-xs text-[#64748B] dark:text-[#8A8F98]">
                             {row.excellent}
                           </td>
                           <td className="px-4 py-2.5">
@@ -1198,7 +1200,7 @@ export function AppendicesView({
                                 next[idx] = { ...row, score: e.target.value };
                                 setData({ ...data, hiringScorecard: next });
                               }}
-                              className="rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2.5 py-1 font-mono text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                              className="rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                             >
                               <option value="">{isEn ? 'Select' : 'ይምረጡ'}</option>
                               <option value="1">1</option>
@@ -1213,7 +1215,7 @@ export function AppendicesView({
                     </tbody>
                   </table>
                 </div>
-                <p className="text-xs font-medium text-[#4B5563] dark:text-[#9AA8B4]">
+                <p className="text-xs font-medium text-[#475569] dark:text-[#8A8F98]">
                   {isEn
                     ? 'Threshold: Hire only if the total weighted score is 3.5 or higher.'
                     : 'ገደብ፦ ጠቅላላ ውጤቱ 3.5 ወይም ከዚያ በላይ ከሆነ ብቻ ይቅጠሩ።'}
@@ -1223,10 +1225,10 @@ export function AppendicesView({
 
             {selectedId === 'app-f' ? (
               <div className="space-y-4">
-                <div className="rounded-md border border-[#DCE1E7] bg-white p-4 dark:border-[#27313D] dark:bg-[#181F27]">
+                <div className="rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#141518]">
                   <label
                     htmlFor="delegation-title"
-                    className="block text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]"
+                    className="block text-xs font-semibold text-[#64748B] dark:text-[#8A8F98]"
                   >
                     {isEn ? 'Delegated Responsibility & Owner' : 'ውክልና የተሰጠው ኃላፊነትና ባለቤት'}
                   </label>
@@ -1240,31 +1242,31 @@ export function AppendicesView({
                         : 'ለምሳሌ፦ ሳምንታዊ የጥሬ ገንዘብ ማመሳከሪያ — ለፋይናንስ ኃላፊ ተወክሏል'
                     }
                     onChange={(e) => setData({ ...data, delegationTaskTitle: e.target.value })}
-                    className="mt-1.5 w-full border-b border-[#DCE1E7] bg-transparent py-1 text-sm text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:text-[#E6ECF2]"
+                    className="mt-1.5 w-full border-b border-slate-200 bg-transparent py-1 text-sm text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:text-[#F7F8F8]"
                   />
                 </div>
-                <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+                <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Element' : 'ክፍል'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Description' : 'መግለጫ'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Written Note' : 'የጽሑፍ ማስታወሻ'}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                       {data.delegation.map((row, idx) => (
                         <tr key={row.element}>
-                          <td className="px-4 py-3 font-medium text-[#182026] dark:text-[#E6ECF2]">
+                          <td className="px-4 py-3 font-medium text-[#0F172A] dark:text-[#F7F8F8]">
                             {row.element}
                           </td>
-                          <td className="px-4 py-3 text-xs text-[#5A6775] dark:text-[#9AA8B4]">
+                          <td className="px-4 py-3 text-xs text-[#64748B] dark:text-[#8A8F98]">
                             {row.description}
                           </td>
                           <td className="px-4 py-3">
@@ -1277,7 +1279,7 @@ export function AppendicesView({
                                 next[idx] = { ...row, note: e.target.value };
                                 setData({ ...data, delegation: next });
                               }}
-                              className="w-full min-w-[240px] rounded border border-[#E6EAEF] bg-[#F8F9FA] p-2 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                              className="w-full min-w-[240px] rounded-[6px] border border-slate-200 bg-[#F8FAFC] p-2 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                             />
                           </td>
                         </tr>
@@ -1290,10 +1292,10 @@ export function AppendicesView({
 
             {selectedId === 'app-g' ? (
               <div className="space-y-4">
-                <div className="rounded-md border border-[#DCE1E7] bg-white p-4 dark:border-[#27313D] dark:bg-[#181F27]">
+                <div className="rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#141518]">
                   <label
                     htmlFor="onboarding-role"
-                    className="block text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]"
+                    className="block text-xs font-semibold text-[#64748B] dark:text-[#8A8F98]"
                   >
                     {isEn ? 'Role & New Hire Name' : 'የሥራ ድርሻና የአዲስ ሠራተኛ ስም'}
                   </label>
@@ -1307,31 +1309,31 @@ export function AppendicesView({
                         : 'ለምሳሌ፦ የፈረቃ ቡድን መሪ — የምርት መስመር ለ'
                     }
                     onChange={(e) => setData({ ...data, onboardingRole: e.target.value })}
-                    className="mt-1.5 w-full border-b border-[#DCE1E7] bg-transparent py-1 text-sm text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:text-[#E6ECF2]"
+                    className="mt-1.5 w-full border-b border-slate-200 bg-transparent py-1 text-sm text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:text-[#F7F8F8]"
                   />
                 </div>
-                <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+                <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Period' : 'ጊዜ'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Learn' : 'መማር (Learn)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Do' : 'መሥራት (Do)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Demonstrate' : 'ማሳየት (Demonstrate)'}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                       {data.onboarding.map((row, idx) => (
                         <tr key={row.period}>
-                          <td className="px-4 py-3 font-mono text-xs font-semibold whitespace-nowrap">
+                          <td className="px-4 py-3 font-mono text-xs font-semibold text-[#0F172A] dark:text-[#F7F8F8] whitespace-nowrap">
                             {row.period}
                           </td>
                           <td className="px-4 py-3">
@@ -1343,7 +1345,7 @@ export function AppendicesView({
                                 next[idx] = { ...row, learn: e.target.value };
                                 setData({ ...data, onboarding: next });
                               }}
-                              className="w-full rounded border border-[#E6EAEF] bg-[#F8F9FA] p-2 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                              className="w-full rounded-[6px] border border-slate-200 bg-[#F8FAFC] p-2 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                             />
                           </td>
                           <td className="px-4 py-3">
@@ -1355,7 +1357,7 @@ export function AppendicesView({
                                 next[idx] = { ...row, doWork: e.target.value };
                                 setData({ ...data, onboarding: next });
                               }}
-                              className="w-full rounded border border-[#E6EAEF] bg-[#F8F9FA] p-2 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                              className="w-full rounded-[6px] border border-slate-200 bg-[#F8FAFC] p-2 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                             />
                           </td>
                           <td className="px-4 py-3">
@@ -1367,7 +1369,7 @@ export function AppendicesView({
                                 next[idx] = { ...row, demonstrate: e.target.value };
                                 setData({ ...data, onboarding: next });
                               }}
-                              className="w-full rounded border border-[#E6EAEF] bg-[#F8F9FA] p-2 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                              className="w-full rounded-[6px] border border-slate-200 bg-[#F8FAFC] p-2 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                             />
                           </td>
                         </tr>
@@ -1380,11 +1382,11 @@ export function AppendicesView({
 
             {selectedId === 'app-h' ? (
               <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#DCE1E7] bg-white p-4 dark:border-[#27313D] dark:bg-[#181F27]">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#141518]">
                   <div className="flex items-center gap-3">
                     <label
                       htmlFor="supplier-name"
-                      className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]"
+                      className="text-xs font-semibold text-[#64748B] dark:text-[#8A8F98]"
                     >
                       {isEn ? 'Supplier' : 'አቅራቢ'}
                     </label>
@@ -1394,42 +1396,42 @@ export function AppendicesView({
                       value={data.supplierName}
                       placeholder={isEn ? 'Supplier company name...' : 'የአቅራቢ ኩባንያ ስም...'}
                       onChange={(e) => setData({ ...data, supplierName: e.target.value })}
-                      className="border-b border-[#DCE1E7] bg-transparent px-1 py-1 text-sm text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:text-[#E6ECF2]"
+                      className="border-b border-slate-200 bg-transparent px-1 py-1 text-sm text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:text-[#F7F8F8]"
                     />
                   </div>
-                  <div className="font-mono text-sm font-semibold tabular-nums text-[#182026] dark:text-[#E6ECF2]">
+                  <div className="font-mono text-sm font-semibold tabular-nums text-[#0F172A] dark:text-[#F7F8F8]">
                     {isEn ? 'Total Weighted Score:' : 'ጠቅላላ ክብደታዊ ውጤት፦'}{' '}
                     {supplierRatedCount > 0 ? supplierTotal.toFixed(2) : '0.00'} / 5.00
                   </div>
                 </div>
 
-                <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+                <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Criterion' : 'መሥፈርት'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Weight' : 'ክብደት'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Score (1–5)' : 'ነጥብ (1–5)'}
                         </th>
-                        <th className="px-4 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-4 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Weighted Score' : 'ክብደታዊ ውጤት'}
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                       {data.supplierEval.map((row, idx) => {
                         const weighted = ((Number(row.score) || 0) * row.weight) / 100;
                         return (
                           <tr key={row.criterion}>
-                            <td className="px-4 py-2.5 font-medium text-[#182026] dark:text-[#E6ECF2]">
+                            <td className="px-4 py-2.5 font-medium text-[#0F172A] dark:text-[#F7F8F8]">
                               {row.criterion}
                             </td>
-                            <td className="px-4 py-2.5 font-mono text-xs tabular-nums">
+                            <td className="px-4 py-2.5 font-mono text-xs text-[#334155] dark:text-[#C8CDD5] tabular-nums">
                               {row.weight}%
                             </td>
                             <td className="px-4 py-2.5">
@@ -1440,7 +1442,7 @@ export function AppendicesView({
                                   next[idx] = { ...row, score: e.target.value };
                                   setData({ ...data, supplierEval: next });
                                 }}
-                                className="rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2.5 py-1 font-mono text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               >
                                 <option value="">{isEn ? 'Select' : 'ይምረጡ'}</option>
                                 <option value="1">1</option>
@@ -1450,17 +1452,21 @@ export function AppendicesView({
                                 <option value="5">5</option>
                               </select>
                             </td>
-                            <td className="px-4 py-2.5 font-mono text-xs tabular-nums">
+                            <td className="px-4 py-2.5 font-mono text-xs text-[#0F172A] dark:text-[#F7F8F8] tabular-nums">
                               {row.score ? weighted.toFixed(2) : '—'}
                             </td>
                           </tr>
                         );
                       })}
-                      <tr className="bg-[#F8F9FA] font-semibold dark:bg-[#181F27]">
-                        <td className="px-4 py-2.5">{isEn ? 'Total' : 'ድምር'}</td>
-                        <td className="px-4 py-2.5 font-mono text-xs tabular-nums">100%</td>
+                      <tr className="bg-slate-50 font-semibold dark:bg-[#1C1E24]">
+                        <td className="px-4 py-2.5 text-[#0F172A] dark:text-[#F7F8F8]">
+                          {isEn ? 'Total' : 'ድምር'}
+                        </td>
+                        <td className="px-4 py-2.5 font-mono text-xs text-[#0F172A] dark:text-[#F7F8F8] tabular-nums">
+                          100%
+                        </td>
                         <td className="px-4 py-2.5" />
-                        <td className="px-4 py-2.5 font-mono text-xs tabular-nums">
+                        <td className="px-4 py-2.5 font-mono text-xs text-[#7C3AED] dark:text-[#A78BFA] tabular-nums">
                           {supplierTotal.toFixed(2)}
                         </td>
                       </tr>
@@ -1472,32 +1478,32 @@ export function AppendicesView({
 
             {selectedId === 'app-i' ? (
               <div className="space-y-4">
-                <div className="overflow-x-auto rounded-md border border-[#DCE1E7] dark:border-[#27313D]">
+                <div className="overflow-x-auto rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#141518]">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#DCE1E7] bg-[#F1F3F5] dark:border-[#27313D] dark:bg-[#181F27]">
-                        <th className="px-3 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                      <tr className="border-b border-slate-200 bg-slate-50 dark:border-white/[0.08] dark:bg-[#1C1E24]">
+                        <th className="px-3 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Risk' : 'ሥጋት (Risk)'}
                         </th>
-                        <th className="px-3 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-3 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Likelihood (1–5)' : 'ዕድል (1–5)'}
                         </th>
-                        <th className="px-3 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-3 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Impact (1–5)' : 'ተጽዕኖ (1–5)'}
                         </th>
-                        <th className="px-3 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-3 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Risk Score' : 'የሥጋት ነጥብ'}
                         </th>
-                        <th className="px-3 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-3 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Mitigation' : 'መቀነሻ እርምጃ'}
                         </th>
-                        <th className="px-3 py-3 text-xs font-semibold text-[#4B5563] dark:text-[#9AA8B4]">
+                        <th className="px-3 py-3 text-xs font-semibold text-[#475569] dark:text-[#8A8F98]">
                           {isEn ? 'Owner' : 'ባለቤት'}
                         </th>
-                        <th className="no-print px-3 py-3" />
+                        <th className="px-3 py-3" />
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E6EAEF] bg-white dark:divide-[#232C36] dark:bg-[#11161C]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-white/[0.08]">
                       {data.risks.map((row, idx) => {
                         const score =
                           (Number(row.likelihood) || 0) * (Number(row.impact) || 0);
@@ -1513,7 +1519,7 @@ export function AppendicesView({
                                   next[idx] = { ...row, risk: e.target.value };
                                   setData({ ...data, risks: next });
                                 }}
-                                className="w-44 rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="w-44 rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               />
                             </td>
                             <td className="px-3 py-2.5">
@@ -1524,7 +1530,7 @@ export function AppendicesView({
                                   next[idx] = { ...row, likelihood: e.target.value };
                                   setData({ ...data, risks: next });
                                 }}
-                                className="rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 font-mono text-xs text-[#182026] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs text-[#0F172A] dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               >
                                 {[1, 2, 3, 4, 5].map((n) => (
                                   <option key={n} value={String(n)}>
@@ -1541,7 +1547,7 @@ export function AppendicesView({
                                   next[idx] = { ...row, impact: e.target.value };
                                   setData({ ...data, risks: next });
                                 }}
-                                className="rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 font-mono text-xs text-[#182026] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 font-mono text-xs text-[#0F172A] dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               >
                                 {[1, 2, 3, 4, 5].map((n) => (
                                   <option key={n} value={String(n)}>
@@ -1553,8 +1559,10 @@ export function AppendicesView({
                             <td
                               className={`px-3 py-2.5 font-mono text-xs font-semibold tabular-nums ${
                                 score >= 15
-                                  ? 'text-[#991B1B] dark:text-[#FCA5A5]'
-                                  : 'text-[#182026] dark:text-[#E6ECF2]'
+                                  ? 'text-[#D97706] dark:text-[#FBBF24]'
+                                  : score >= 9
+                                    ? 'text-[#7C3AED] dark:text-[#A78BFA]'
+                                    : 'text-[#059669] dark:text-[#34D399]'
                               }`}
                             >
                               {score}{' '}
@@ -1578,7 +1586,7 @@ export function AppendicesView({
                                   next[idx] = { ...row, mitigation: e.target.value };
                                   setData({ ...data, risks: next });
                                 }}
-                                className="w-48 rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="w-48 rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               />
                             </td>
                             <td className="px-3 py-2.5">
@@ -1591,10 +1599,10 @@ export function AppendicesView({
                                   next[idx] = { ...row, owner: e.target.value };
                                   setData({ ...data, risks: next });
                                 }}
-                                className="w-28 rounded border border-[#E6EAEF] bg-[#F8F9FA] px-2 py-1 text-xs text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2]"
+                                className="w-28 rounded-[6px] border border-slate-200 bg-[#F8FAFC] px-2.5 py-1 text-xs text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                               />
                             </td>
-                            <td className="no-print px-3 py-2.5">
+                            <td className="px-3 py-2.5">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -1604,7 +1612,7 @@ export function AppendicesView({
                                   })
                                 }
                                 aria-label={isEn ? 'Remove risk row' : 'የሥጋት መስመር አስወግድ'}
-                                className="rounded p-1 text-[#6B7280] hover:bg-[#F1F3F5] hover:text-[#991B1B] dark:hover:bg-[#181F27] cursor-pointer"
+                                className="rounded-[6px] p-1 text-[#64748B] hover:bg-slate-100 hover:text-[#D97706] dark:text-[#8A8F98] dark:hover:bg-[#1C1E24] dark:hover:text-[#FBBF24] cursor-pointer"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1634,7 +1642,7 @@ export function AppendicesView({
                       ],
                     })
                   }
-                  className="no-print inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-3.5 py-2 text-xs font-medium text-[#182026] hover:border-[#1E3A8A] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-[8px] border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-[#0F172A] hover:border-slate-300 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#F7F8F8] dark:hover:border-white/[0.16] dark:hover:bg-[#1C1E24] cursor-pointer transition-colors"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>{isEn ? 'Add Risk Row' : 'የሥጋት መስመር ጨምር'}</span>
@@ -1643,16 +1651,16 @@ export function AppendicesView({
             ) : null}
 
             {selectedId === 'app-j' ? (
-              <div className="space-y-6">
+              <div className="space-y-5">
                 {thinkingDaySessions.map((session) => (
                   <section
                     key={session.key}
-                    className="rounded-md border border-[#DCE1E7] bg-white p-5 dark:border-[#27313D] dark:bg-[#181F27]"
+                    className="rounded-[10px] border border-slate-200 border-l-2 border-l-[#8B5CF6] bg-white p-5 dark:border-white/[0.08] dark:border-l-[#8B5CF6] dark:bg-[#141518]"
                   >
-                    <h2 className="font-serif text-lg font-semibold text-[#182026] dark:text-[#E6ECF2]">
+                    <h2 className="text-base font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
                       {session.title}
                     </h2>
-                    <p className="mt-1 text-sm text-[#4B5563] dark:text-[#9AA8B4]">
+                    <p className="mt-1 text-sm text-[#475569] dark:text-[#8A8F98]">
                       {session.prompt}
                     </p>
                     <textarea
@@ -1668,7 +1676,7 @@ export function AppendicesView({
                         })
                       }
                       placeholder={isEn ? 'Record your thoughts...' : 'ሐሳቦችዎን ይመዝግቡ...'}
-                      className="mt-3 w-full rounded border border-[#E6EAEF] bg-[#F8F9FA] p-3 text-sm leading-relaxed text-[#182026] focus:border-[#1E3A8A] focus:outline-none dark:border-[#27313D] dark:bg-[#11161C] dark:text-[#E6ECF2]"
+                      className="mt-3 w-full rounded-[8px] border border-slate-200 bg-[#F8FAFC] p-3 text-sm leading-relaxed text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8]"
                     />
                   </section>
                 ))}

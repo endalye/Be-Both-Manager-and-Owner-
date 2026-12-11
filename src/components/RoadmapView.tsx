@@ -22,16 +22,16 @@ export function RoadmapView({
 
   return (
     <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-8">
-      <header className="border-b border-[#DCE1E7] pb-6 dark:border-[#27313D]">
-        <p className="text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8]">
+      <header className="border-b border-slate-200 pb-6 dark:border-white/[0.08]">
+        <p className="font-mono text-xs font-medium text-[#64748B] dark:text-[#5C616B]">
           {isAm ? 'ምዕራፍ 26 · የትግበራ መርሐ ግብር' : 'Chapter 26 · Implementation Curriculum'}
         </p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+            <h1 className="text-3xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
               {isAm ? 'የ90 ቀናት የጥናትና ትግበራ መርሐ ግብር' : '90-Day Study & Implementation Roadmap'}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-[#4B5563] dark:text-[#9AA8B4]">
+            <p className="mt-1.5 max-w-2xl text-sm text-[#475569] dark:text-[#8A8F98]">
               {isAm
                 ? 'በዘጠና ቀናት ውስጥ እያንዳንዱን ዋና የአስተሳሰብ፣ የድርጅት፣ የሰው ኃይል፣ የፋይናንስ እና የሥራ ማስኬጃ ሥርዓት ለመዘርጋት የተነደፉ ስድስት ባለ ሁለት ሳምንት ምዕራፎች።'
                 : 'Six two-week sprints designed to install every core mindset, organizational, people, financial, and operational system across ninety days.'}
@@ -40,7 +40,7 @@ export function RoadmapView({
           <button
             type="button"
             onClick={onOpenActions}
-            className="no-print inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-4 py-2 text-xs font-semibold text-[#182026] hover:border-[#1E3A8A] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 rounded-[8px] bg-[#5E6AD2] px-4 py-2 text-xs font-medium text-white hover:bg-[#6E79E0] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>{isAm ? 'ዋና የተግባር ዕቅድ ክፈት' : 'Open Master Action Plan'}</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -48,7 +48,7 @@ export function RoadmapView({
         </div>
       </header>
 
-      <div className="mt-8 space-y-6">
+      <div className="mt-8 space-y-5">
         {sprints.map((sprint, idx) => {
           const sprintChapters = allChapters.filter((ch) =>
             sprint.chapterNumbers.includes(ch.number),
@@ -66,31 +66,70 @@ export function RoadmapView({
             0,
           );
 
+          const isComplete =
+            chaptersDone === sprintChapters.length &&
+            doneActions === totalActions &&
+            sprintChapters.length > 0;
+          const isStarted = chaptersDone > 0 || doneActions > 0;
+
+          const topAccent = isComplete
+            ? 'border-t-2 border-t-[#10B981]'
+            : isStarted
+              ? 'border-t-2 border-t-[#8B5CF6]'
+              : 'border-t-2 border-t-[#F59E0B]';
+
+          const statusPill = isComplete
+            ? {
+                label: isAm ? 'ተጠናቋል' : 'Completed',
+                classes:
+                  'border-[#10B981]/30 bg-[#10B981]/12 text-[#059669] dark:text-[#34D399]',
+              }
+            : isStarted
+              ? {
+                  label: isAm ? 'በሂደት ላይ' : 'In Progress',
+                  classes:
+                    'border-[#8B5CF6]/32 bg-[#8B5CF6]/14 text-[#7C3AED] dark:text-[#A78BFA]',
+                }
+              : {
+                  label: isAm ? 'በመጠባበቅ ላይ' : 'Backlog',
+                  classes:
+                    'border-[#F59E0B]/30 bg-[#F59E0B]/12 text-[#D97706] dark:text-[#FBBF24]',
+                };
+
           return (
             <section
               key={sprint.id}
-              className="rounded-md border border-[#DCE1E7] bg-white p-6 dark:border-[#27313D] dark:bg-[#181F27]"
+              className={`rounded-[10px] border border-slate-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#141518] ${topAccent}`}
             >
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8] tabular-nums">
-                    <span className="font-mono">0{idx + 1}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{sprint.weeksLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {chaptersDone}/{sprintChapters.length}{' '}
-                      {isAm ? 'ምዕራፎች' : 'chapters'}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {doneActions}/{totalActions} {isAm ? 'ተግባራት' : 'actions'}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#64748B] dark:text-[#8A8F98] tabular-nums">
+                      <span className="font-mono text-[#0F172A] dark:text-[#F7F8F8]">0{idx + 1}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{sprint.weeksLabel}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {chaptersDone}/{sprintChapters.length}{' '}
+                        {isAm ? 'ምዕራፎች' : 'chapters'}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        {doneActions}/{totalActions} {isAm ? 'ተግባራት' : 'actions'}
+                      </span>
+                    </div>
+
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${statusPill.classes}`}
+                    >
+                      {statusPill.label}
                     </span>
                   </div>
-                  <h2 className="mt-2 font-serif text-2xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+
+                  <h2 className="mt-2.5 text-xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
                     {sprint.focus}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4B5563] dark:text-[#9AA8B4]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#475569] dark:text-[#8A8F98]">
                     {sprint.summary}
                   </p>
 
@@ -102,15 +141,17 @@ export function RoadmapView({
                           key={ch.id}
                           type="button"
                           onClick={() => onOpenChapter(ch.number)}
-                          className="flex w-full items-center justify-between gap-2 rounded border border-[#E6EAEF] px-3 py-2 text-left text-xs hover:border-[#1E3A8A] dark:border-[#232C36] dark:hover:border-[#93C5FD] transition-colors cursor-pointer"
+                          className={`flex w-full items-center justify-between gap-2 rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-left text-xs hover:border-slate-300 hover:bg-white dark:border-white/[0.08] dark:bg-[#0D0E11] dark:hover:border-white/[0.16] dark:hover:bg-[#1C1E24] transition-colors cursor-pointer ${
+                            isRead ? 'border-l-2 border-l-[#10B981]' : ''
+                          }`}
                         >
-                          <span className="truncate font-medium text-[#182026] dark:text-[#E6ECF2]">
+                          <span className="truncate font-medium text-[#0F172A] dark:text-[#F7F8F8]">
                             {isAm ? `ምዕራፍ ${ch.number}፦` : `Ch. ${ch.number}:`} {ch.title}
                           </span>
                           {isRead ? (
-                            <Check className="h-3.5 w-3.5 shrink-0 text-[#14532D] dark:text-[#6EE7B7]" />
+                            <Check className="h-3.5 w-3.5 shrink-0 text-[#059669] dark:text-[#34D399]" />
                           ) : (
-                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8E9BA8]" />
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#64748B] dark:text-[#5C616B]" />
                           )}
                         </button>
                       );
@@ -118,17 +159,17 @@ export function RoadmapView({
                   </div>
                 </div>
 
-                <div className="lg:col-span-7 border-t border-[#ECEFF3] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 dark:border-[#232C36]">
-                  <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+                <div className="lg:col-span-7 border-t border-slate-200 pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 dark:border-white/[0.08]">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#64748B] dark:text-[#5C616B]">
                     {isAm ? 'ዋና የሚፈጸሙ ውጤቶች' : 'Core Deliverables'}
                   </h3>
                   <ol className="mt-3 space-y-2.5">
                     {sprint.deliverables.map((item, i) => (
                       <li
                         key={i}
-                        className="flex items-baseline gap-2.5 text-sm leading-relaxed text-[#26313C] dark:text-[#CFD8E3]"
+                        className="flex items-baseline gap-2.5 text-sm leading-relaxed text-[#334155] dark:text-[#C8CDD5]"
                       >
-                        <span className="font-mono text-xs text-[#5A6775] dark:text-[#8E9BA8] tabular-nums shrink-0">
+                        <span className="font-mono text-xs text-[#64748B] dark:text-[#5C616B] tabular-nums shrink-0">
                           {i + 1}.
                         </span>
                         <span>{item}</span>
@@ -143,18 +184,18 @@ export function RoadmapView({
       </div>
 
       {/* Free Resources Reference */}
-      <section className="mt-12 rounded-md border border-[#DCE1E7] bg-white p-6 dark:border-[#27313D] dark:bg-[#181F27]">
-        <h2 className="font-serif text-xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+      <section className="mt-10 rounded-[10px] border border-slate-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#141518]">
+        <h2 className="text-lg font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
           {isAm
             ? 'የሚመከሩ የራስ-ትምህርት መጻሕፍትና መሣሪያዎች (ምዕራፍ 26.2)'
             : 'Recommended Self-Study Books & Practical Tools (Section 26.2)'}
         </h2>
         <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-3">
           <div>
-            <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#64748B] dark:text-[#5C616B]">
               {isAm ? 'መጻሕፍት' : 'Books'}
             </h3>
-            <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#334155] dark:text-[#C8CDD5]">
               <li><em>The E-Myth Revisited</em> — Michael Gerber</li>
               <li><em>The Great CEO Within</em> — Matt Mochary</li>
               <li><em>Financial Intelligence</em> — Berman &amp; Knight</li>
@@ -164,10 +205,10 @@ export function RoadmapView({
             </ul>
           </div>
           <div>
-            <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#64748B] dark:text-[#5C616B]">
               {isAm ? 'የኢትዮጵያ ተቋማትና ነጻ ኮርሶች' : 'Online (Free)'}
             </h3>
-            <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#334155] dark:text-[#C8CDD5]">
               <li>
                 {isAm
                   ? 'የኢትዮጵያ ንግድና ዘርፍ ማኅበራት ምክር ቤት (ECCSA)'
@@ -196,10 +237,10 @@ export function RoadmapView({
             </ul>
           </div>
           <div>
-            <h3 className="text-xs font-semibold text-[#5A6775] dark:text-[#8E9BA8]">
+            <h3 className="text-xs font-semibold uppercase tracking-[0.06em] text-[#64748B] dark:text-[#5C616B]">
               {isAm ? 'ተግባራዊ ሶፍትዌሮች' : 'Software (Free / Affordable)'}
             </h3>
-            <ul className="mt-2.5 space-y-1.5 text-sm text-[#26313C] dark:text-[#CFD8E3]">
+            <ul className="mt-2.5 space-y-1.5 text-sm text-[#334155] dark:text-[#C8CDD5]">
               <li>
                 {isAm
                   ? 'Peachtree / Sage 50 እና QuickBooks — የሂሳብ አያያዝ'

@@ -114,15 +114,15 @@ export function SearchModal({
       role="dialog"
       aria-modal="true"
       aria-label={isAm ? 'የመጽሐፉን ይዘት ይፈልጉ' : 'Search book contents'}
-      className="no-print fixed inset-0 z-50 flex items-start justify-center bg-[#11161C]/50 px-4 pt-16 sm:pt-24 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 px-4 pt-16 sm:pt-24 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-lg border border-[#DCE1E7] bg-white shadow-xl dark:border-[#27313D] dark:bg-[#181F27]"
+        className="w-full max-w-2xl overflow-hidden rounded-[10px] border border-slate-200 bg-white dark:border-white/[0.16] dark:bg-[#141518]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[#DCE1E7] px-4 py-3.5 dark:border-[#27313D]">
-          <Search className="h-4 w-4 text-[#5A6775] dark:text-[#8E9BA8] shrink-0" />
+        <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3.5 dark:border-white/[0.08]">
+          <Search className="h-4 w-4 text-[#64748B] dark:text-[#8A8F98] shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -133,21 +133,21 @@ export function SearchModal({
                 ? 'ምዕራፎችን፣ ጽንሰ-ሐሳቦችን፣ VAT፣ COGS፣ KPI፣ ውክልና ወይም ቅጾችን ይፈልጉ...'
                 : 'Search chapters, frameworks, VAT, COGS, KPI, delegation, or templates...'
             }
-            className="w-full bg-transparent text-sm text-[#182026] placeholder-[#7B8794] focus:outline-none dark:text-[#E6ECF2] dark:placeholder-[#7A8896]"
+            className="w-full bg-transparent text-sm text-[#0F172A] placeholder-[#64748B] focus:outline-none dark:text-[#F7F8F8] dark:placeholder-[#5C616B]"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label={isAm ? 'ፍለጋውን ዝጋ' : 'Close search'}
-            className="flex h-8 w-8 items-center justify-center rounded text-[#5A6775] hover:bg-[#F1F3F5] hover:text-[#182026] dark:text-[#8E9BA8] dark:hover:bg-[#222B35] dark:hover:text-[#E6ECF2] cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-md text-[#64748B] hover:bg-slate-100 hover:text-[#0F172A] dark:text-[#8A8F98] dark:hover:bg-[#1C1E24] dark:hover:text-[#F7F8F8] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto divide-y divide-[#ECEFF3] dark:divide-[#232C36]">
+        <div className="max-h-[60vh] overflow-y-auto divide-y divide-slate-200 dark:divide-white/[0.08]">
           {results.chapters.length === 0 && results.appendices.length === 0 ? (
-            <div className="px-6 py-10 text-center text-sm text-[#5A6775] dark:text-[#8E9BA8]">
+            <div className="px-6 py-10 text-center text-sm text-[#64748B] dark:text-[#8A8F98]">
               {isAm
                 ? `ለ«${query}» የሚዛመድ ይዘት አልተገኘም።`
                 : `No matches found for “${query}”.`}
@@ -162,21 +162,21 @@ export function SearchModal({
                     onSelectChapter(chapter.number);
                     onClose();
                   }}
-                  className="flex w-full items-start justify-between gap-4 px-5 py-3.5 text-left hover:bg-[#F4F6F8] dark:hover:bg-[#1F2731] transition-colors duration-150 cursor-pointer"
+                  className="flex w-full items-start justify-between gap-4 px-5 py-3.5 text-left hover:bg-slate-50 dark:hover:bg-[#1C1E24] transition-colors duration-150 cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8]">
+                    <div className="text-xs font-medium text-[#64748B] dark:text-[#5C616B] tabular-nums">
                       {isAm ? `ምዕራፍ ${chapter.number}` : `Chapter ${chapter.number}`} ·{' '}
                       {chapter.partRoman}
                     </div>
-                    <div className="mt-0.5 font-serif text-base font-medium text-[#182026] dark:text-[#E6ECF2]">
+                    <div className="mt-0.5 text-[15px] font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
                       {chapter.title}
                     </div>
-                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5A6775] dark:text-[#9AA8B4]">
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#475569] dark:text-[#8A8F98]">
                       {snippet}
                     </p>
                   </div>
-                  <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-[#8E9BA8]" />
+                  <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-[#64748B] dark:text-[#5C616B]" />
                 </button>
               ))}
 
@@ -188,22 +188,22 @@ export function SearchModal({
                     onSelectAppendix(app.id);
                     onClose();
                   }}
-                  className="flex w-full items-start justify-between gap-4 px-5 py-3.5 text-left hover:bg-[#F4F6F8] dark:hover:bg-[#1F2731] transition-colors duration-150 cursor-pointer"
+                  className="flex w-full items-start justify-between gap-4 px-5 py-3.5 text-left hover:bg-slate-50 dark:hover:bg-[#1C1E24] transition-colors duration-150 cursor-pointer"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#14532D] dark:text-[#6EE7B7]">
+                    <span className="inline-flex items-center rounded border border-[#10B981]/30 bg-[#10B981]/12 px-2 py-0.5 text-[11px] font-medium text-[#059669] dark:text-[#34D399]">
                       {isAm
-                        ? `ተግባራዊ ቅጽ · ከምዕራፍ ${app.relatedChapter} ጋር የተያያዘ`
-                        : `Working Template · Linked to Chapter ${app.relatedChapter}`}
-                    </div>
-                    <div className="mt-0.5 font-serif text-base font-medium text-[#182026] dark:text-[#E6ECF2]">
+                        ? `ተግባራዊ ቅጽ · ምዕራፍ ${app.relatedChapter}`
+                        : `Working Template · Ch. ${app.relatedChapter}`}
+                    </span>
+                    <div className="mt-1 text-[15px] font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
                       {app.title}
                     </div>
-                    <p className="mt-1 text-xs text-[#5A6775] dark:text-[#9AA8B4]">
+                    <p className="mt-1 text-xs text-[#475569] dark:text-[#8A8F98]">
                       {app.summary}
                     </p>
                   </div>
-                  <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-[#8E9BA8]" />
+                  <ArrowRight className="mt-2 h-4 w-4 shrink-0 text-[#64748B] dark:text-[#5C616B]" />
                 </button>
               ))}
             </>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="am">
+<html lang="am" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,20 +21,23 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Noto+Serif+Ethiopic:wght@400;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
-          if (localStorage.getItem('ownerManagerTheme') === 'dark') {
+          var saved = localStorage.getItem('ownerManagerTheme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#F8F9FA] text-[#182026] dark:bg-[#11161C] dark:text-[#E6ECF2] antialiased selection:bg-[#1E3A8A]/15 dark:selection:bg-[#60A5FA]/25">
+  <body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#08090A] dark:text-[#F7F8F8] antialiased selection:bg-[#5E6AD2]/25">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

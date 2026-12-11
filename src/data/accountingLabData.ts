@@ -52,6 +52,74 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface OwnerLabData {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  resetLabel: string;
+  jargonTitle: string;
+  jargonItems: { term: string; def: string }[];
+  calculatorsTitle: string;
+  grossMargin: {
+    title: string;
+    salesLabel: string;
+    salesPlaceholder: string;
+    cogsLabel: string;
+    cogsPlaceholder: string;
+    formula: string;
+    resultLabel: string;
+    promptText: string;
+    badges: {
+      healthy: string;
+      okay: string;
+      danger: string;
+    };
+    messages: {
+      healthy: string;
+      okay: string;
+      danger: string;
+    };
+  };
+  breakEven: {
+    title: string;
+    fixedLabel: string;
+    fixedPlaceholder: string;
+    priceLabel: string;
+    pricePlaceholder: string;
+    varCostLabel: string;
+    varCostPlaceholder: string;
+    formula: string;
+    resultLabel: string;
+    unitsLabel: string;
+    promptText: string;
+    invalidMarginText: string;
+    noteText: string;
+  };
+  cashRunway: {
+    title: string;
+    cashLabel: string;
+    cashPlaceholder: string;
+    burnLabel: string;
+    burnPlaceholder: string;
+    formula: string;
+    resultLabel: string;
+    monthsSuffix: string;
+    promptText: string;
+    badges: {
+      profitable: string;
+      safe: string;
+      warning: string;
+      emergency: string;
+    };
+    messages: {
+      profitable: string;
+      safe: string;
+      warning: string;
+      emergency: string;
+    };
+  };
+}
+
 export interface AccountingLabContent {
   unitLabel: string;
   title: string;
@@ -62,6 +130,7 @@ export interface AccountingLabContent {
   currencySymbol: string;
   currencyPosition: 'prefix' | 'suffix';
   navSections: { id: string; num: string; label: string }[];
+  ownerLab: OwnerLabData;
   sec1: {
     kicker: string;
     title: string;
@@ -182,6 +251,7 @@ export const ACCOUNTING_LAB_DATA: Record<BookLanguage, AccountingLabContent> = {
     currencySymbol: '$',
     currencyPosition: 'prefix',
     navSections: [
+      { id: 'sec-owner-lab', num: '00', label: "Owner's Math" },
       { id: 'sec-def', num: '01', label: 'Definition' },
       { id: 'sec-eq', num: '02', label: 'Equation' },
       { id: 'sec-dc', num: '03', label: 'Debits & Credits' },
@@ -191,6 +261,99 @@ export const ACCOUNTING_LAB_DATA: Record<BookLanguage, AccountingLabContent> = {
       { id: 'sec-stm', num: '07', label: 'Statements' },
       { id: 'sec-quiz', num: '08', label: 'Self-Check' },
     ],
+    ownerLab: {
+      kicker: "00 · Survival Workbench",
+      title: "The Owner's Financial Lab",
+      subtitle:
+        'No accounting degree needed. Just the 8th-grade math required to keep your business alive and profitable.',
+      resetLabel: 'Reset Inputs',
+      jargonTitle: 'Speak Like an Owner (Jargon Buster)',
+      jargonItems: [
+        {
+          term: 'Revenue (Sales)',
+          def: 'All the money coming into the business before you pay any bills. (The "Top Line").',
+        },
+        {
+          term: 'Cost of Goods Sold (COGS)',
+          def: "What it directly costs to make or buy the product you sold (e.g., ingredients + baker's hourly wage).",
+        },
+        {
+          term: 'Gross Profit',
+          def: 'Revenue minus COGS. This is the money left over to pay rent, marketing, and yourself.',
+        },
+        {
+          term: 'Operating Expenses',
+          def: 'The fixed costs required to keep the doors open (rent, admin salaries, internet, marketing).',
+        },
+        {
+          term: 'Net Profit',
+          def: 'What is actually left in your pocket after paying for ingredients AND rent. (The "Bottom Line").',
+        },
+        {
+          term: 'Cash Flow',
+          def: "The actual money sitting in your bank account today. Warning: You can be profitable on paper and still have $0 cash in the bank if clients haven't paid their invoices!",
+        },
+      ],
+      calculatorsTitle: 'Your 3 Survival Calculators',
+      grossMargin: {
+        title: '1. Gross Margin',
+        salesLabel: 'Total Sales ($)',
+        salesPlaceholder: '10000',
+        cogsLabel: 'Cost of Goods Sold ($)',
+        cogsPlaceholder: '4000',
+        formula: '(Sales - COGS) ÷ Sales = Margin %',
+        resultLabel: 'Gross Margin',
+        promptText: 'Enter sales & COGS above to calculate.',
+        badges: {
+          healthy: 'Healthy',
+          okay: 'Okay',
+          danger: 'Danger',
+        },
+        messages: {
+          healthy: 'For every $100 you sell, you keep ${{kept}} to pay rent and yourself.',
+          okay: 'You need high volume to cover your bills.',
+          danger: 'You are barely making anything on each sale!',
+        },
+      },
+      breakEven: {
+        title: '2. Break-Even Point',
+        fixedLabel: 'Monthly Fixed Costs ($)',
+        fixedPlaceholder: '5000',
+        priceLabel: 'Price per Unit ($)',
+        pricePlaceholder: '50',
+        varCostLabel: 'Variable Cost per Unit ($)',
+        varCostPlaceholder: '20',
+        formula: 'Fixed Costs ÷ (Price - Variable Cost) = Units to Sell',
+        resultLabel: 'Break-Even Volume',
+        unitsLabel: 'units',
+        promptText: 'Enter costs and unit price above.',
+        invalidMarginText: 'Price per unit must exceed variable cost per unit.',
+        noteText: 'Sell {{units}} units per month to reach $0 profit; each unit beyond this builds net profit.',
+      },
+      cashRunway: {
+        title: '3. Cash Runway',
+        cashLabel: 'Cash in Bank Today ($)',
+        cashPlaceholder: '15000',
+        burnLabel: 'Monthly Cash Burn ($)',
+        burnPlaceholder: '3000',
+        formula: 'Cash in Bank ÷ Monthly Burn Rate = Months Left',
+        resultLabel: 'Cash Runway',
+        monthsSuffix: 'months',
+        promptText: 'Enter bank balance and monthly burn rate.',
+        badges: {
+          profitable: 'Profitable',
+          safe: 'Safe',
+          warning: 'Warning',
+          emergency: 'Emergency',
+        },
+        messages: {
+          profitable: 'You are not burning cash!',
+          safe: 'You have plenty of time to figure it out.',
+          warning: 'Start collecting receivables or cutting costs.',
+          emergency: 'You need cash in the door THIS month.',
+        },
+      },
+    },
     sec1: {
       kicker: '01 · The Definition',
       title: 'What Financial Accounting Actually Is',
@@ -676,6 +839,11 @@ export const ACCOUNTING_LAB_DATA: Record<BookLanguage, AccountingLabContent> = {
           chapterTitle: 'Chapter 13 · Cash Flow Control',
           description: 'Why profitable firms run out of cash and how to manage a rolling 13-week forecast.',
         },
+        {
+          chapterNumber: 15,
+          chapterTitle: 'Chapter 15 · Store & Stock Control Lab',
+          description: 'Interactive Reorder Point calculator, FIFO rules, daily store checklist, and Stock Boss quiz.',
+        },
       ],
       openAppendixB: 'Open 13-Week Cash Flow Template (Appendix B)',
       openAppendixA: 'Open Weekly Dashboard (Appendix A)',
@@ -692,6 +860,7 @@ export const ACCOUNTING_LAB_DATA: Record<BookLanguage, AccountingLabContent> = {
     currencySymbol: 'ብር',
     currencyPosition: 'suffix',
     navSections: [
+      { id: 'sec-owner-lab', num: '00', label: 'የባለቤት ስሌት' },
       { id: 'sec-def', num: '01', label: 'ትርጉም' },
       { id: 'sec-eq', num: '02', label: 'እኩልታ' },
       { id: 'sec-dc', num: '03', label: 'ዴቢት እና ክሬዲት' },
@@ -701,6 +870,99 @@ export const ACCOUNTING_LAB_DATA: Record<BookLanguage, AccountingLabContent> = {
       { id: 'sec-stm', num: '07', label: 'መግለጫዎች' },
       { id: 'sec-quiz', num: '08', label: 'ፈተና' },
     ],
+    ownerLab: {
+      kicker: '00 · ፈጣን የንግድ ስሌት',
+      title: "የባለቤቱ የፋይናንስ ቤተ-ሙከራ (The Owner's Financial Lab)",
+      subtitle:
+        'የሂሳብ ዲግሪ አያስፈልግዎትም። ንግድዎን ከኪሳራ ለማዳንና ትርፋማ ለማድረግ የሚያስፈልገው የ8ኛ ክፍል ሂሳብ ብቻ ነው።',
+      resetLabel: 'ግቤቶችን አጽዳ',
+      jargonTitle: 'እንደ ባለቤት መነጋገር (የቃላት መፍቻ)',
+      jargonItems: [
+        {
+          term: 'ጠቅላላ ገቢ (Revenue / Sales)',
+          def: 'ማንኛውንም ወጪ ከመክፈልዎ በፊት ወደ ንግዱ የገባው አጠቃላይ የሽያጭ ገንዘብ («የላይኛው መስመር / Top Line»)።',
+        },
+        {
+          term: 'የተሸጡ ዕቃዎች ቀጥታ ወጪ (COGS)',
+          def: 'የሸጡትን ምርት ለማምረት ወይም ለመግዛት የወጣ ቀጥተኛ ወጪ (ለምሳሌ፦ ለዳቦ ቤት ዱቄት፣ ዘይት እና የጋጋሪው የሰዓት ክፍያ)።',
+        },
+        {
+          term: 'ጠቅላላ ትርፍ (Gross Profit)',
+          def: 'ከጠቅላላ ገቢ ላይ ቀጥታ የምርት ወጪን (COGS) ሲቀንሱ የሚቀረው። የሱቅ ኪራይ፣ የገበያ ወጪና የራስዎን ደመወዝ የሚከፍሉት ከዚህ ነው።',
+        },
+        {
+          term: 'የሥራ ማስኬጃ ወጪዎች (Operating Expenses)',
+          def: 'በሩን ከፍቶ ለማቆየት የሚወጡ ቋሚ ወጪዎች (የሱቅ ኪራይ፣ የአስተዳደር ደመወዝ፣ ኢንተርኔት፣ ማስታወቂያ)።',
+        },
+        {
+          term: 'የተጣራ ትርፍ (Net Profit)',
+          def: 'የምርት ወጪንም ሆነ ኪራይን ከከፈሉ በኋላ በኪስዎ የሚቀረው እውነተኛ ትርፍ («የታችኛው መስመር / Bottom Line»)።',
+        },
+        {
+          term: 'የጥሬ ገንዘብ ፍሰት (Cash Flow)',
+          def: 'ዛሬ በባንክ ሂሳብዎ ውስጥ በእጅ የሚገኝ እውነተኛ ገንዘብ። ማስጠንቀቂያ፦ ደንበኞች በዱቤ የወሰዱትን ካልከፈሉ በወረቀት ላይ ትርፋማ ሆነው ባንክ ውስጥ 0 ብር ሊኖርዎት ይችላል!',
+        },
+      ],
+      calculatorsTitle: '3ቱ የንግድ ሕልውና ማስያዎች',
+      grossMargin: {
+        title: '1. የጠቅላላ ትርፍ ኅዳግ (Gross Margin)',
+        salesLabel: 'ጠቅላላ ሽያጭ (ብር)',
+        salesPlaceholder: '100000',
+        cogsLabel: 'የተሸጡ ዕቃዎች ቀጥታ ወጪ (ብር)',
+        cogsPlaceholder: '40000',
+        formula: '(ሽያጭ - ቀጥታ ወጪ) ÷ ሽያጭ = ኅዳግ %',
+        resultLabel: 'ጠቅላላ ትርፍ ኅዳግ',
+        promptText: 'ለማስላት ከላይ ሽያጭ እና ቀጥታ ወጪ ያስገቡ።',
+        badges: {
+          healthy: 'ጤናማ',
+          okay: 'መካከለኛ',
+          danger: 'አደገኛ',
+        },
+        messages: {
+          healthy: 'ከሚሸጡት እያንዳንዱ 100 ብር ውስጥ ኪራይ ለመክፈልና ለራስዎ የሚቀርዎት {{kept}} ብር ነው።',
+          okay: 'ቋሚ ወጪዎችዎን ለመሸፈን ከፍተኛ የሽያጭ መጠን ያስፈልግዎታል።',
+          danger: 'ከእያንዳንዱ ሽያጭ ላይ ምንም ያህል ትርፍ እያገኙ አይደለም!',
+        },
+      },
+      breakEven: {
+        title: '2. ወጪን የሚሸፍን የሽያጭ ነጥብ (Break-Even Point)',
+        fixedLabel: 'ወርሃዊ ቋሚ ወጪዎች (ብር)',
+        fixedPlaceholder: '50000',
+        priceLabel: 'የአንድ ዕቃ መሸጫ ዋጋ (ብር)',
+        pricePlaceholder: '500',
+        varCostLabel: 'የአንድ ዕቃ ቀጥታ ወጪ (ብር)',
+        varCostPlaceholder: '200',
+        formula: 'ቋሚ ወጪ ÷ (መሸጫ ዋጋ - ቀጥታ ወጪ) = መሸጥ ያለበት ብዛት',
+        resultLabel: 'ኪሳራ የሌለበት የሽያጭ መጠን',
+        unitsLabel: 'ዕቃዎች',
+        promptText: 'ከላይ ወጪዎችን እና የአንድ ዕቃ ዋጋ ያስገቡ።',
+        invalidMarginText: 'የአንድ ዕቃ መሸጫ ዋጋ ከቀጥታ ወጪው መብለጥ አለበት።',
+        noteText: 'በወር {{units}} ዕቃዎችን ሲሸጡ ወጪዎን ይሸፍናሉ፤ ከዚያ በኋላ የሚሸጥ እያንዳንዱ ዕቃ የተጣራ ትርፍ ያመጣል።',
+      },
+      cashRunway: {
+        title: '3. የጥሬ ገንዘብ ዕድሜ (Cash Runway)',
+        cashLabel: 'ዛሬ በባንክ ያለ ጥሬ ገንዘብ (ብር)',
+        cashPlaceholder: '150000',
+        burnLabel: 'ወርሃዊ የገንዘብ ፍሰት ኪሳራ / Burn (ብር)',
+        burnPlaceholder: '30000',
+        formula: 'በባንክ ያለ ገንዘብ ÷ ወርሃዊ የኪሳራ ፍጥነት = የቀሩ ወራት',
+        resultLabel: 'የጥሬ ገንዘብ ዕድሜ',
+        monthsSuffix: 'ወራት',
+        promptText: 'በባንክ ያለውን ገንዘብና ወርሃዊ ፍሰት ያስገቡ።',
+        badges: {
+          profitable: 'ትርፋማ',
+          safe: 'ደኅና',
+          warning: 'ማስጠንቀቂያ',
+          emergency: 'አስቸኳይ አደጋ',
+        },
+        messages: {
+          profitable: 'ጥሬ ገንዘብ እየተሟጠጠ አይደለም!',
+          safe: 'ሁኔታዎችን ለማስተካከል በቂ ጊዜ አለዎት።',
+          warning: 'ያልተሰበሰቡ ዕዳዎችን መሰብሰብ ወይም ወጪ መቀነስ ይጀምሩ።',
+          emergency: 'በዚህ ወር ውስጥ በአስቸኳይ ጥሬ ገንዘብ ወደ ድርጅቱ ማስገባት አለብዎት።',
+        },
+      },
+    },
     sec1: {
       kicker: '01 · ትርጉም (The Definition)',
       title: 'የፋይናንስ ሂሳብ አያያዝ (Financial Accounting) ምንድን ነው?',
@@ -1185,6 +1447,11 @@ export const ACCOUNTING_LAB_DATA: Record<BookLanguage, AccountingLabContent> = {
           chapterNumber: 13,
           chapterTitle: 'ምዕራፍ 13 · የጥሬ ገንዘብ ፍሰት ቁጥጥር',
           description: 'ትርፋማ ድርጅቶች ለምን ጥሬ ገንዘብ እንደሚያጥራቸውና የ13 ሳምንታት ትንበያ እንዴት እንደሚሠራ።',
+        },
+        {
+          chapterNumber: 15,
+          chapterTitle: 'ምዕራፍ 15 · የመደብር እና የክምችት ቁጥጥር መለማመጃ',
+          description: 'የዳግም ማዘዣ ነጥብ ማስያ፣ የFIFO ሕጎች፣ ዕለታዊ የመደብር ማረጋገጫ ዝርዝር እና ፈጣን ፈተና።',
         },
       ],
       openAppendixB: 'የ13 ሳምንታት የገንዘብ ፍሰት ቅጽን ክፈት (አባሪ ለ)',

@@ -4,7 +4,6 @@ import { ActionPlanView } from './components/ActionPlanView';
 import { AppendicesView } from './components/AppendicesView';
 import { ChapterReaderView } from './components/ChapterReaderView';
 import { OverviewView } from './components/OverviewView';
-import { PrintBookSheet } from './components/PrintBookSheet';
 import { RoadmapView } from './components/RoadmapView';
 import { SearchModal } from './components/SearchModal';
 import { TopBar } from './components/TopBar';
@@ -66,106 +65,99 @@ export default function App() {
     setView('appendices');
   };
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
-    <div className="min-h-screen bg-[#F8F9FA] text-[#182026] dark:bg-[#11161C] dark:text-[#E6ECF2]">
-      <div className="print:hidden">
-        <TopBar
-          currentView={view}
-          onNavigate={setView}
-          onPrint={handlePrint}
+    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] dark:bg-[#08090A] dark:text-[#F7F8F8] transition-colors duration-200">
+      <TopBar
+        currentView={view}
+        onNavigate={setView}
+        language={language}
+        onLanguageChange={setLanguage}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+
+      {view === 'overview' ? (
+        <OverviewView
           language={language}
-          onLanguageChange={setLanguage}
-        />
-
-        {view === 'overview' ? (
-          <OverviewView
-            language={language}
-            ownerName={ownerName}
-            onOwnerNameChange={setOwnerName}
-            activeChapter={activeChapter}
-            readChapters={readChapters}
-            completedActions={completedActions}
-            readCount={readCount}
-            completedActionCount={completedActionCount}
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onOpenSearch={() => setSearchOpen(true)}
-            onSelectChapter={handleOpenChapter}
-            onOpenAppendices={handleOpenAppendices}
-            onOpenRoadmap={() => setView('roadmap')}
-            onOpenAccounting={() => setView('accounting')}
-          />
-        ) : null}
-
-        {view === 'chapters' ? (
-          <ChapterReaderView
-            language={language}
-            activeChapter={activeChapter}
-            onSelectChapter={setActiveChapter}
-            readChapters={readChapters}
-            onToggleChapterRead={toggleChapterRead}
-            completedActions={completedActions}
-            onToggleAction={toggleAction}
-            chapterNotes={chapterNotes}
-            onChapterNoteChange={setChapterNote}
-            readingScale={readingScale}
-            onReadingScaleChange={setReadingScale}
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onOpenSearch={() => setSearchOpen(true)}
-            onOpenAccounting={() => setView('accounting')}
-          />
-        ) : null}
-
-        {view === 'accounting' ? (
-          <AccountingLabView
-            language={language}
-            onOpenChapter={handleOpenChapter}
-            onOpenAppendix={(appId) => handleOpenAppendices(appId)}
-          />
-        ) : null}
-
-        {view === 'actions' ? (
-          <ActionPlanView
-            language={language}
-            completedActions={completedActions}
-            onToggleAction={toggleAction}
-            onOpenChapter={handleOpenChapter}
-          />
-        ) : null}
-
-        {view === 'appendices' ? (
-          <AppendicesView
-            language={language}
-            initialAppendixId={selectedAppendixId}
-            onOpenChapter={handleOpenChapter}
-          />
-        ) : null}
-
-        {view === 'roadmap' ? (
-          <RoadmapView
-            language={language}
-            readChapters={readChapters}
-            completedActions={completedActions}
-            onOpenChapter={handleOpenChapter}
-            onOpenActions={() => setView('actions')}
-          />
-        ) : null}
-
-        <SearchModal
-          language={language}
-          isOpen={searchOpen}
-          onClose={() => setSearchOpen(false)}
+          ownerName={ownerName}
+          onOwnerNameChange={setOwnerName}
+          activeChapter={activeChapter}
+          readChapters={readChapters}
+          completedActions={completedActions}
+          readCount={readCount}
+          completedActionCount={completedActionCount}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenSearch={() => setSearchOpen(true)}
           onSelectChapter={handleOpenChapter}
-          onSelectAppendix={(appId) => handleOpenAppendices(appId)}
+          onOpenAppendices={handleOpenAppendices}
+          onOpenRoadmap={() => setView('roadmap')}
+          onOpenAccounting={() => setView('accounting')}
         />
-      </div>
+      ) : null}
 
-      <PrintBookSheet language={language} ownerName={ownerName} />
+      {view === 'chapters' ? (
+        <ChapterReaderView
+          language={language}
+          activeChapter={activeChapter}
+          onSelectChapter={setActiveChapter}
+          readChapters={readChapters}
+          onToggleChapterRead={toggleChapterRead}
+          completedActions={completedActions}
+          onToggleAction={toggleAction}
+          chapterNotes={chapterNotes}
+          onChapterNoteChange={setChapterNote}
+          readingScale={readingScale}
+          onReadingScaleChange={setReadingScale}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenSearch={() => setSearchOpen(true)}
+          onOpenAccounting={() => setView('accounting')}
+        />
+      ) : null}
+
+      {view === 'accounting' ? (
+        <AccountingLabView
+          language={language}
+          onOpenChapter={handleOpenChapter}
+          onOpenAppendix={(appId) => handleOpenAppendices(appId)}
+        />
+      ) : null}
+
+      {view === 'actions' ? (
+        <ActionPlanView
+          language={language}
+          completedActions={completedActions}
+          onToggleAction={toggleAction}
+          onOpenChapter={handleOpenChapter}
+        />
+      ) : null}
+
+      {view === 'appendices' ? (
+        <AppendicesView
+          language={language}
+          initialAppendixId={selectedAppendixId}
+          onOpenChapter={handleOpenChapter}
+        />
+      ) : null}
+
+      {view === 'roadmap' ? (
+        <RoadmapView
+          language={language}
+          readChapters={readChapters}
+          completedActions={completedActions}
+          onOpenChapter={handleOpenChapter}
+          onOpenActions={() => setView('actions')}
+        />
+      ) : null}
+
+      <SearchModal
+        language={language}
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectChapter={handleOpenChapter}
+        onSelectAppendix={(appId) => handleOpenAppendices(appId)}
+      />
     </div>
   );
 }

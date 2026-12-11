@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, Moon, Search, Sun } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Circle, Clock, Moon, Search, Sun } from 'lucide-react';
 import {
   COVER_IMAGE,
   TOTAL_ACTION_COUNT,
@@ -49,19 +49,20 @@ export function OverviewView({
   const isAm = language === 'am';
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 sm:py-12">
+    <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 sm:py-10">
       {/* Workspace Utility Strip */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DCE1E7] pb-4 dark:border-[#27313D]">
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[#5A6775] dark:text-[#9AA8B4] tabular-nums">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 dark:border-white/[0.08]">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#64748B] dark:text-[#8A8F98] tabular-nums">
           <span>{isAm ? '26 ምዕራፎች' : '26 Chapters'}</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="text-[#94A3B8] dark:text-[#5C616B]">·</span>
           <span>{isAm ? '5 ክፍሎች' : '5 Parts'}</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="text-[#94A3B8] dark:text-[#5C616B]">·</span>
           <span>{isAm ? '10 ተግባራዊ ቅጾች' : '10 Interactive Forms'}</span>
-          <span aria-hidden="true">·</span>
-          <span>{isAm ? `${readCount}/26 ምዕራፎች ተነበዋል` : `${readCount}/26 Read`}</span>
-          <span aria-hidden="true">·</span>
-          <span>
+          <span aria-hidden="true" className="text-[#94A3B8] dark:text-[#5C616B]">·</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/30 bg-[#8B5CF6]/14 px-2 py-0.5 text-[11px] font-medium text-[#7C3AED] dark:text-[#A78BFA]">
+            {isAm ? `${readCount}/26 ምዕራፎች ተነበዋል` : `${readCount}/26 Read`}
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2 py-0.5 text-[11px] font-medium text-[#059669] dark:text-[#34D399]">
             {isAm
               ? `${completedActionCount}/${TOTAL_ACTION_COUNT} ተግባራት ተፈጽመዋል`
               : `${completedActionCount}/${TOTAL_ACTION_COUNT} Actions Done`}
@@ -72,9 +73,9 @@ export function OverviewView({
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-3 py-1.5 text-xs font-medium text-[#182026] hover:border-[#9AA8B4] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] dark:hover:border-[#4B5866] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[8px] border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-slate-300 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#F7F8F8] dark:hover:border-white/[0.16] dark:hover:bg-[#1C1E24] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <Search className="h-3.5 w-3.5" />
+            <Search className="h-3.5 w-3.5 text-[#64748B] dark:text-[#8A8F98]" />
             <span>{isAm ? 'መጽሐፉን ፈልግ' : 'Search Book'}</span>
           </button>
 
@@ -84,54 +85,54 @@ export function OverviewView({
             aria-label={
               theme === 'dark'
                 ? isAm
-                  ? 'ወደ ብርሃን ገጽታ ቀይር'
-                  : 'Switch to Light Paper theme'
+                  ? 'ወደ ብሩህ ገጽታ ቀይር'
+                  : 'Switch to Bright Mode'
                 : isAm
                   ? 'ወደ ጨለማ ገጽታ ቀይር'
-                  : 'Switch to Dark Ink theme'
+                  : 'Switch to Dark Mode'
             }
-            className="inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-3 py-1.5 text-xs font-medium text-[#182026] hover:border-[#9AA8B4] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] dark:hover:border-[#4B5866] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[8px] border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#0F172A] hover:border-slate-300 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#F7F8F8] dark:hover:border-white/[0.16] dark:hover:bg-[#1C1E24] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {theme === 'dark' ? (
               <>
-                <Sun className="h-3.5 w-3.5" />
-                <span>{isAm ? 'ብርሃን ወረቀት' : 'Light Paper'}</span>
+                <Sun className="h-3.5 w-3.5 text-[#FBBF24]" />
+                <span>{isAm ? 'ብሩህ ገጽታ' : 'Bright Mode'}</span>
               </>
             ) : (
               <>
-                <Moon className="h-3.5 w-3.5" />
-                <span>{isAm ? 'ጨለማ ቀለም' : 'Dark Ink'}</span>
+                <Moon className="h-3.5 w-3.5 text-[#5E6AD2]" />
+                <span>{isAm ? 'ጨለማ ገጽታ' : 'Dark Mode'}</span>
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* Editorial Cover Hero Split */}
-      <section className="grid grid-cols-1 items-stretch gap-10 border-b border-[#DCE1E7] pb-14 lg:grid-cols-12 dark:border-[#27313D]">
+      {/* Hero Split */}
+      <section className="grid grid-cols-1 items-stretch gap-10 border-b border-slate-200 pb-12 lg:grid-cols-12 dark:border-white/[0.08]">
         <div className="flex flex-col justify-between lg:col-span-7">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#5A6775] dark:text-[#8E9BA8]">
+            <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#64748B] dark:text-[#8A8F98]">
               {isAm
                 ? 'የኢትዮጵያ የንግድና የፋይናንስ ሥርዓት ዕትም · የራስ-አገዝ አመራር መመሪያ'
                 : 'International Business & Finance Edition · Self-Taught Leadership Guide'}
             </p>
-            <h1 className="mt-4 font-serif text-4xl font-semibold tracking-tight text-[#182026] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15] [text-wrap:balance] dark:text-[#E6ECF2]">
+            <h1 className="mt-3.5 text-4xl font-semibold tracking-tight text-[#0F172A] sm:text-5xl lg:text-[3.1rem] lg:leading-[1.12] [text-wrap:balance] dark:text-[#F7F8F8]">
               {meta.title}
             </h1>
-            <p className="mt-4 font-serif text-xl leading-snug text-[#2D3B48] sm:text-2xl [text-wrap:balance] dark:text-[#CBD5E1]">
+            <p className="mt-4 text-lg leading-snug text-[#475569] sm:text-xl [text-wrap:balance] dark:text-[#8A8F98]">
               {meta.subtitle}
             </p>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4B5563] dark:text-[#9AA8B4]">
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#475569] dark:text-[#8A8F98]">
               {meta.tagline}
             </p>
           </div>
 
-          <div className="mt-10 space-y-6">
-            <div className="max-w-md border-t border-[#DCE1E7] pt-5 dark:border-[#27313D]">
+          <div className="mt-9 space-y-5">
+            <div className="max-w-md rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#141518]">
               <label
                 htmlFor="owner-name-input"
-                className="block text-xs font-medium tracking-[0.04em] text-[#5A6775] dark:text-[#8E9BA8]"
+                className="block text-[11px] font-medium uppercase tracking-[0.06em] text-[#64748B] dark:text-[#5C616B]"
               >
                 {isAm
                   ? 'የባለቤት-ሥራ አስኪያጅ ቅጂ · የተዘጋጀው በ'
@@ -147,15 +148,15 @@ export function OverviewView({
                     ? 'ስምዎን ወይም የኩባንያዎን ስም ያስገቡ...'
                     : 'Enter your name or company name...'
                 }
-                className="mt-2 w-full border-b border-[#B8C2CC] bg-transparent py-1.5 font-serif text-lg text-[#182026] placeholder-[#9AA8B4] focus:border-[#1E3A8A] focus:outline-none dark:border-[#394654] dark:text-[#E6ECF2] dark:focus:border-[#93C5FD]"
+                className="mt-2 w-full border-b border-slate-200 bg-transparent py-1.5 text-base font-medium text-[#0F172A] placeholder-[#94A3B8] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:text-[#F7F8F8] dark:placeholder-[#5C616B] dark:focus:border-[#5E6AD2]"
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={() => onSelectChapter(resumeChapter.number)}
-                className="inline-flex items-center gap-2.5 rounded-md bg-[#1E3A8A] px-5 py-3 text-sm font-semibold text-white hover:bg-[#172E6E] dark:bg-[#93C5FD] dark:text-[#11161C] dark:hover:bg-[#BFDBFE] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A8A]"
+                className="inline-flex items-center gap-2 rounded-[8px] bg-[#5E6AD2] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#6E79E0] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5E6AD2]"
               >
                 <BookOpen className="h-4 w-4" />
                 <span>
@@ -173,7 +174,7 @@ export function OverviewView({
               <button
                 type="button"
                 onClick={onOpenRoadmap}
-                className="inline-flex items-center gap-2 rounded-md border border-[#DCE1E7] bg-white px-4 py-3 text-sm font-medium text-[#182026] hover:border-[#1E3A8A] hover:text-[#1E3A8A] dark:border-[#27313D] dark:bg-[#181F27] dark:text-[#E6ECF2] dark:hover:border-[#93C5FD] dark:hover:text-[#93C5FD] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[8px] border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] hover:border-slate-300 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#F7F8F8] dark:hover:border-white/[0.16] dark:hover:bg-[#1C1E24] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{isAm ? 'የ90 ቀን ዕቅድ ክፈት' : 'Open 90-Day Plan'}</span>
               </button>
@@ -181,7 +182,7 @@ export function OverviewView({
               <button
                 type="button"
                 onClick={onOpenAccounting}
-                className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-[#1E3A8A] underline underline-offset-4 hover:text-[#172E6E] dark:text-[#93C5FD] dark:hover:text-[#BFDBFE] whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#8B5CF6]/30 bg-[#8B5CF6]/14 px-3.5 py-2.5 text-sm font-medium text-[#7C3AED] hover:border-[#8B5CF6]/50 dark:text-[#A78BFA] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{isAm ? 'የሂሳብ አያያዝ መለማመጃ' : 'Financial Accounting Lab'}</span>
               </button>
@@ -209,47 +210,48 @@ export function OverviewView({
       </section>
 
       {/* Preface */}
-      <section className="grid grid-cols-1 gap-8 border-b border-[#DCE1E7] py-12 lg:grid-cols-12 dark:border-[#27313D]">
+      <section className="grid grid-cols-1 gap-8 border-b border-slate-200 py-10 lg:grid-cols-12 dark:border-white/[0.08]">
         <div className="lg:col-span-4">
-          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#5A6775] dark:text-[#8E9BA8]">
+          <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#64748B] dark:text-[#5C616B]">
             {isAm ? 'መቅድም' : 'Preface'}
           </p>
-          <h2 className="mt-2 font-serif text-2xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
             {meta.prefaceTitle}
           </h2>
         </div>
 
         <div className="max-w-2xl space-y-4 lg:col-span-8">
-          <p className="editorial-drop-cap text-base leading-[1.85] text-[#2D3B48] dark:text-[#CBD5E1]">
+          <p className="text-sm leading-[1.8] text-[#475569] dark:text-[#8A8F98]">
             {meta.prefaceParagraphs[0]}
           </p>
-          <p className="text-base leading-[1.85] text-[#2D3B48] dark:text-[#CBD5E1]">
+          <p className="text-sm leading-[1.8] text-[#475569] dark:text-[#8A8F98]">
             {meta.prefaceParagraphs[1]}
           </p>
         </div>
       </section>
 
       {/* Complete 5-Part Table of Contents */}
-      <section className="py-12">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <section className="py-10">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#5A6775] dark:text-[#8E9BA8]">
+            <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#64748B] dark:text-[#5C616B]">
               {isAm ? 'ሙሉ ማውጫ' : 'Complete Table of Contents'}
             </p>
-            <h2 className="mt-1.5 font-serif text-3xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
               {isAm ? 'አምስት ክፍሎች፣ ሃያ ስድስት ምዕራፎች' : 'Five Parts, Twenty-Six Chapters'}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onOpenAppendices()}
-            className="text-sm font-medium text-[#1E3A8A] underline underline-offset-4 hover:text-[#172E6E] dark:text-[#93C5FD] dark:hover:text-[#BFDBFE] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5E6AD2] hover:text-[#6E79E0] dark:text-[#A78BFA] cursor-pointer"
           >
-            {isAm ? 'ወደ አባሪዎች ሀ–በ ይሂዱ' : 'Jump to Appendices A–J'}
+            <span>{isAm ? 'ወደ አባሪዎች ሀ–በ ይሂዱ' : 'Jump to Appendices A–J'}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="space-y-12">
+        <div className="space-y-8">
           {parts.map((part) => {
             const chapters = allChapters.filter((ch) => ch.partId === part.id);
             const partActionsTotal = chapters.reduce((sum, ch) => sum + ch.doThisNow.length, 0);
@@ -261,25 +263,58 @@ export function OverviewView({
               0,
             );
             const partReadCount = chapters.filter((ch) => readChapters[ch.number]).length;
+            const partAllRead = partReadCount === chapters.length && chapters.length > 0;
+            const partStarted = partReadCount > 0 || partActionsDone > 0;
+
+            const partAccentBorder = partAllRead
+              ? 'border-t-2 border-t-[#10B981]'
+              : partStarted
+                ? 'border-t-2 border-t-[#8B5CF6]'
+                : 'border-t-2 border-t-[#F59E0B]';
+
+            const partBadge = partAllRead
+              ? {
+                  label: isAm ? 'ተጠናቋል' : 'Completed',
+                  classes:
+                    'border-[#10B981]/30 bg-[#10B981]/12 text-[#059669] dark:text-[#34D399]',
+                }
+              : partStarted
+                ? {
+                    label: isAm ? 'በሂደት ላይ' : 'In Progress',
+                    classes:
+                      'border-[#8B5CF6]/32 bg-[#8B5CF6]/14 text-[#7C3AED] dark:text-[#A78BFA]',
+                  }
+                : {
+                    label: isAm ? 'በመጠባበቅ ላይ' : 'Pending',
+                    classes:
+                      'border-[#F59E0B]/30 bg-[#F59E0B]/12 text-[#D97706] dark:text-[#FBBF24]',
+                  };
 
             return (
               <div
                 key={part.id}
-                className="border-t border-[#DCE1E7] pt-8 dark:border-[#27313D]"
+                className={`rounded-[10px] border border-slate-200 bg-white p-5 sm:p-6 dark:border-white/[0.08] dark:bg-[#141518] ${partAccentBorder}`}
               >
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                   <div className="lg:col-span-4 space-y-4">
                     <div>
-                      <div className="text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8]">
-                        {part.roman}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-medium text-[#64748B] dark:text-[#5C616B]">
+                          {part.roman}
+                        </span>
+                        <span
+                          className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${partBadge.classes}`}
+                        >
+                          {partBadge.label}
+                        </span>
                       </div>
-                      <h3 className="mt-1 font-serif text-2xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+                      <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
                         {part.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#4B5563] dark:text-[#9AA8B4]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#475569] dark:text-[#8A8F98]">
                         {part.subtitle}
                       </p>
-                      <div className="mt-3 flex items-center gap-2 text-xs text-[#5A6775] dark:text-[#8E9BA8] tabular-nums">
+                      <div className="mt-3 flex items-center gap-2 text-xs text-[#64748B] dark:text-[#5C616B] tabular-nums">
                         <span>
                           {partReadCount}/{chapters.length} {isAm ? 'ተነቧል' : 'read'}
                         </span>
@@ -301,9 +336,10 @@ export function OverviewView({
                   </div>
 
                   <div className="lg:col-span-8">
-                    <div className="divide-y divide-[#E6EAEF] border-y border-[#E6EAEF] dark:divide-[#232C36] dark:border-[#232C36]">
+                    <div className="divide-y divide-slate-200 rounded-[8px] border border-slate-200 bg-[#F8FAFC] dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-[#0D0E11]">
                       {chapters.map((chapter) => {
                         const isRead = Boolean(readChapters[chapter.number]);
+                        const isCurrent = chapter.number === activeChapter && !isRead;
                         const doneCount = chapter.doThisNow.filter(
                           (_, idx) => completedActions[getActionId(chapter.number, idx)],
                         ).length;
@@ -313,35 +349,55 @@ export function OverviewView({
                             key={chapter.id}
                             type="button"
                             onClick={() => onSelectChapter(chapter.number)}
-                            className="group flex w-full items-center justify-between gap-4 py-3.5 px-2 text-left hover:bg-[#F1F3F5] dark:hover:bg-[#181F27] transition-colors duration-150 cursor-pointer"
+                            className={`group flex w-full items-center justify-between gap-4 px-3.5 py-3 text-left transition-colors duration-150 cursor-pointer hover:bg-white dark:hover:bg-[#1C1E24] ${
+                              isRead
+                                ? 'border-l-2 border-l-[#10B981]'
+                                : isCurrent || doneCount > 0
+                                  ? 'border-l-2 border-l-[#8B5CF6]'
+                                  : 'border-l-2 border-l-transparent hover:border-l-[#F59E0B]'
+                            }`}
                           >
-                            <div className="flex items-baseline gap-4 min-w-0">
-                              <span className="w-7 shrink-0 font-mono text-xs text-[#5A6775] dark:text-[#8E9BA8] tabular-nums">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="w-6 shrink-0 font-mono text-xs text-[#64748B] dark:text-[#5C616B] tabular-nums">
                                 {String(chapter.number).padStart(2, '0')}
                               </span>
-                              <span className="font-serif text-base font-medium text-[#182026] group-hover:text-[#1E3A8A] dark:text-[#E6ECF2] dark:group-hover:text-[#93C5FD] transition-colors">
+                              <span className="truncate text-sm font-medium text-[#0F172A] group-hover:text-[#5E6AD2] dark:text-[#F7F8F8] dark:group-hover:text-[#A78BFA] transition-colors">
                                 {chapter.title}
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-3 shrink-0 text-xs text-[#5A6775] dark:text-[#8E9BA8] tabular-nums">
+                            <div className="flex items-center gap-3 shrink-0 text-xs text-[#64748B] dark:text-[#8A8F98] tabular-nums">
                               <span className="hidden sm:inline">
                                 {doneCount}/{chapter.doThisNow.length}{' '}
                                 {isAm ? 'ተግባራት' : 'actions'}
                               </span>
-                              <span className="hidden sm:inline" aria-hidden="true">
+                              <span className="hidden sm:inline text-[#94A3B8] dark:text-[#5C616B]" aria-hidden="true">
                                 ·
                               </span>
                               <span>
                                 {chapter.readTimeMinutes} {isAm ? 'ደቂቃ' : 'min'}
                               </span>
                               {isRead ? (
-                                <Check
-                                  className="h-4 w-4 text-[#14532D] dark:text-[#6EE7B7]"
+                                <span
+                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#10B981]/30 bg-[#10B981]/12 text-[#059669] dark:text-[#34D399]"
                                   aria-label={isAm ? 'ተነቧል' : 'Read'}
-                                />
+                                >
+                                  <Check className="h-3 w-3" />
+                                </span>
+                              ) : isCurrent || doneCount > 0 ? (
+                                <span
+                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#8B5CF6]/32 bg-[#8B5CF6]/14 text-[#7C3AED] dark:text-[#A78BFA]"
+                                  aria-label={isAm ? 'በሂደት ላይ' : 'In Progress'}
+                                >
+                                  <Clock className="h-3 w-3" />
+                                </span>
                               ) : (
-                                <ArrowRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                <span
+                                  className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/12 text-[#D97706] dark:text-[#FBBF24] opacity-75 group-hover:opacity-100"
+                                  aria-label={isAm ? 'በመጠባበቅ ላይ' : 'Pending'}
+                                >
+                                  <Circle className="h-2.5 w-2.5" />
+                                </span>
                               )}
                             </div>
                           </button>
@@ -357,42 +413,42 @@ export function OverviewView({
       </section>
 
       {/* Appendices Directory */}
-      <section className="border-t border-[#DCE1E7] py-12 dark:border-[#27313D]">
+      <section className="border-t border-slate-200 py-10 dark:border-white/[0.08]">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-[#5A6775] dark:text-[#8E9BA8]">
+            <p className="text-xs font-medium uppercase tracking-[0.06em] text-[#64748B] dark:text-[#5C616B]">
               {isAm ? 'አባሪዎች ሀ–በ (Appendices A–J)' : 'Appendices A–J'}
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-semibold text-[#182026] dark:text-[#E6ECF2]">
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
               {isAm ? 'የሥራ ቅጾችና ማረጋገጫ ዝርዝሮች' : 'Working Templates & Checklists'}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => onOpenAppendices()}
-            className="text-sm font-medium text-[#1E3A8A] underline underline-offset-4 dark:text-[#93C5FD] cursor-pointer"
+            className="text-xs font-medium text-[#5E6AD2] hover:text-[#6E79E0] dark:text-[#A78BFA] cursor-pointer"
           >
             {isAm ? 'ሁሉንም ተግባራዊ ቅጾች ክፈት' : 'Open Interactive Templates'}
           </button>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {appendices.map((app) => (
             <button
               key={app.id}
               type="button"
               onClick={() => onOpenAppendices(app.id)}
-              className="flex flex-col justify-between rounded-md border border-[#DCE1E7] bg-white p-4 text-left hover:border-[#1E3A8A] dark:border-[#27313D] dark:bg-[#181F27] dark:hover:border-[#93C5FD] transition-colors duration-150 cursor-pointer"
+              className="flex flex-col justify-between rounded-[10px] border border-slate-200 bg-white p-4 text-left hover:border-slate-300 hover:bg-slate-50 dark:border-white/[0.08] dark:bg-[#141518] dark:hover:border-white/[0.16] dark:hover:bg-[#1C1E24] transition-colors duration-150 cursor-pointer"
             >
               <div>
-                <div className="text-xs text-[#5A6775] dark:text-[#8E9BA8]">
+                <div className="font-mono text-[11px] font-medium text-[#64748B] dark:text-[#5C616B]">
                   {isAm ? `አባሪ ${app.letter}` : `Appendix ${app.letter}`}
                 </div>
-                <div className="mt-1.5 font-serif text-base font-medium text-[#182026] dark:text-[#E6ECF2]">
+                <div className="mt-1.5 text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
                   {app.shortTitle}
                 </div>
               </div>
-              <div className="mt-4 text-xs text-[#5A6775] dark:text-[#8E9BA8]">
+              <div className="mt-4 font-mono text-[11px] text-[#64748B] dark:text-[#8A8F98] tabular-nums">
                 {isAm ? `ምዕራፍ ${app.relatedChapter}` : `Chapter ${app.relatedChapter}`}
               </div>
             </button>
@@ -401,11 +457,11 @@ export function OverviewView({
       </section>
 
       {/* Disclaimer Footer */}
-      <footer className="border-t border-[#DCE1E7] pt-8 text-center dark:border-[#27313D]">
-        <p className="mx-auto max-w-2xl font-serif text-xs italic leading-relaxed text-[#5A6775] dark:text-[#8E9BA8]">
+      <footer className="border-t border-slate-200 pt-8 text-center dark:border-white/[0.08]">
+        <p className="mx-auto max-w-2xl text-xs italic leading-relaxed text-[#64748B] dark:text-[#5C616B]">
           {meta.disclaimer}
         </p>
-        <p className="mt-4 font-sans text-xs font-medium tracking-[0.04em] text-[#182026] dark:text-[#E6ECF2]">
+        <p className="mt-4 text-xs font-medium tracking-[0.04em] text-[#0F172A] dark:text-[#F7F8F8]">
           by Endale Tsegaye, 2026
         </p>
       </footer>

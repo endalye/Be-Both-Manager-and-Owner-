@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-serif: "Noto Serif Ethiopic", "Fraunces", Georgia, serif;
-  --font-sans: "Noto Sans Ethiopic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+  --font-serif: "Inter", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", "Noto Sans Ethiopic", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -11,6 +11,7 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -29,31 +30,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-.editorial-drop-cap::first-letter {
-  font-family: var(--font-serif);
-  font-size: 3rem;
-  line-height: 0.9;
-  font-weight: 700;
-  float: left;
-  margin-right: 0.65rem;
-  margin-top: 0.2rem;
-}
-
+/* Disable printing whole-book PDF output */
 @media print {
-  body {
-    background: #ffffff !important;
-    color: #111111 !important;
-  }
-  .no-print {
+  body * {
     display: none !important;
   }
-  .print-only {
-    display: block !important;
-  }
-  .print-break-before {
-    break-before: page;
-  }
-  .print-avoid-break {
-    break-inside: avoid;
+  body::after {
+    content: "Printing the full book PDF is disabled in this edition. Use the interactive workbook inside the app.";
+    display: block;
+    padding: 2rem;
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    color: #0f172a;
   }
 }
