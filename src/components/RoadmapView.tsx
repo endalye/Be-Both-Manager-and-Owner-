@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { getActionId, getBookData } from '../data/book';
+import { PLAIN_ENGLISH_DATA } from '../data/plainEnglishData';
 import type { BookLanguage } from '../types/book';
 
 interface RoadmapViewProps {
@@ -18,7 +20,25 @@ export function RoadmapView({
   onOpenActions,
 }: RoadmapViewProps) {
   const { chapters: allChapters, sprints } = getBookData(language);
+  const plain = PLAIN_ENGLISH_DATA[language];
   const isAm = language === 'am';
+
+  const [goalChecks, setGoalChecks] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem('ownerManagerThreeStepGoals_v1');
+      return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ownerManagerThreeStepGoals_v1', JSON.stringify(goalChecks));
+    } catch {
+      // ignore storage errors
+    }
+  }, [goalChecks]);
 
   return (
     <div className="mx-auto max-w-[1100px] px-4 py-10 sm:px-8">
@@ -47,6 +67,98 @@ export function RoadmapView({
           </button>
         </div>
       </header>
+
+      {/* 3 Simple 30-Day Goal Cards Covering All 8 Points */}
+      <section className="mt-8 border-b border-slate-200 pb-8 dark:border-white/[0.08]">
+        <div className="mb-4">
+          <h2 className="text-lg font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+            {plain.ninetyDayGoalsTitle}
+          </h2>
+          <p className="mt-1 text-xs text-[#475569] dark:text-[#8A8F98]">
+            {plain.ninetyDayGoalsSubtitle}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {plain.threeStepGoals.map((card, cIdx) => {
+            const doneCount = card.checklist.filter(
+              (_, i) => goalChecks[`${card.id}-${i}`],
+            ).length;
+            const topColor =
+              cIdx === 0
+                ? 'border-t-[#F59E0B]'
+                : cIdx === 1
+                  ? 'border-t-[#8B5CF6]'
+                  : 'border-t-[#10B981]';
+            return (
+              <div
+                key={card.id}
+                className={`flex flex-col justify-between rounded-[10px] border border-slate-200 border-t-2 ${topColor} bg-white p-5 dark:border-white/[0.08] dark:bg-[#141518]`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-semibold text-[#5E6AD2] dark:text-[#A78BFA]">
+                      {card.periodLabel}
+                    </span>
+                    <span className="font-mono text-xs text-[#64748B] dark:text-[#8A8F98] tabular-nums">
+                      {doneCount}/{card.checklist.length}
+                    </span>
+                  </div>
+                  <h3 className="mt-1.5 text-base font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#8A8F98]">
+                    {card.subtitle}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {card.pillarTags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="inline-flex items-center rounded-full border border-slate-200 bg-[#F8FAFC] px-2 py-0.5 text-[11px] font-medium text-[#475569] dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#8A8F98]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <ul className="mt-4 space-y-2 border-t border-slate-200 pt-3 dark:border-white/[0.08]">
+                  {card.checklist.map((step, i) => {
+                    const key = `${card.id}-${i}`;
+                    const checked = Boolean(goalChecks[key]);
+                    return (
+                      <li key={key}>
+                        <label className="flex cursor-pointer items-start gap-2.5">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setGoalChecks((prev) => ({
+                                ...prev,
+                                [key]: !prev[key],
+                              }))
+                            }
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded accent-[#10B981] cursor-pointer"
+                          />
+                          <span
+                            className={`text-xs leading-relaxed ${
+                              checked
+                                ? 'line-through text-[#64748B] dark:text-[#5C616B]'
+                                : 'text-[#334155] dark:text-[#C8CDD5]'
+                            }`}
+                          >
+                            {step}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="mt-8 space-y-5">
         {sprints.map((sprint, idx) => {

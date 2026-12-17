@@ -8,9 +8,11 @@ interface StoredProgress {
   ownerName: string;
   readChapters: Record<number, boolean>;
   completedActions: Record<string, boolean>;
+  completedToday: Record<string, boolean>;
   chapterNotes: Record<number, string>;
   activeChapter: number;
   readingScale: ReadingScale;
+  simpleMode: boolean;
 }
 
 const PROGRESS_KEY = 'ownerManagerWorkbook_v1';
@@ -21,9 +23,11 @@ const DEFAULT_PROGRESS: StoredProgress = {
   ownerName: '',
   readChapters: {},
   completedActions: {},
+  completedToday: {},
   chapterNotes: {},
   activeChapter: 1,
   readingScale: 'standard',
+  simpleMode: false,
 };
 
 function loadProgress(): StoredProgress {
@@ -114,6 +118,10 @@ export function useBookState() {
     setProgress((prev) => ({ ...prev, readingScale }));
   }, []);
 
+  const toggleSimpleMode = useCallback(() => {
+    setProgress((prev) => ({ ...prev, simpleMode: !prev.simpleMode }));
+  }, []);
+
   const toggleChapterRead = useCallback((chapterNumber: number) => {
     setProgress((prev) => ({
       ...prev,
@@ -144,6 +152,16 @@ export function useBookState() {
     }));
   }, []);
 
+  const toggleTodayAction = useCallback((todayId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      completedToday: {
+        ...prev.completedToday,
+        [todayId]: !prev.completedToday[todayId],
+      },
+    }));
+  }, []);
+
   const setChapterNote = useCallback((chapterNumber: number, note: string) => {
     setProgress((prev) => ({
       ...prev,
@@ -166,14 +184,18 @@ export function useBookState() {
     setOwnerName,
     readChapters: progress.readChapters,
     completedActions: progress.completedActions,
+    completedToday: progress.completedToday,
     chapterNotes: progress.chapterNotes,
     activeChapter: progress.activeChapter,
     setActiveChapter,
     readingScale: progress.readingScale,
     setReadingScale,
+    simpleMode: progress.simpleMode,
+    toggleSimpleMode,
     toggleChapterRead,
     markChapterRead,
     toggleAction,
+    toggleTodayAction,
     setChapterNote,
     readCount,
     completedActionCount,

@@ -2,14 +2,20 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookMarked,
   Check,
+  CheckSquare,
+  ChevronDown,
+  ChevronUp,
   List,
   Moon,
   Search,
+  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
 import { getActionId, getBookData } from '../data/book';
+import { PLAIN_ENGLISH_DATA } from '../data/plainEnglishData';
 import type { ReadingScale, ThemeMode } from '../hooks/useBookState';
 import type { BookLanguage, ContentBlock, TextSegment } from '../types/book';
 import { EditorialImage } from './EditorialImage';
@@ -23,10 +29,14 @@ interface ChapterReaderViewProps {
   onToggleChapterRead: (chapterNumber: number) => void;
   completedActions: Record<string, boolean>;
   onToggleAction: (actionId: string) => void;
+  completedToday: Record<string, boolean>;
+  onToggleTodayAction: (todayId: string) => void;
   chapterNotes: Record<number, string>;
   onChapterNoteChange: (chapterNumber: number, note: string) => void;
   readingScale: ReadingScale;
   onReadingScaleChange: (scale: ReadingScale) => void;
+  simpleMode: boolean;
+  onToggleSimpleMode: () => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenSearch: () => void;
@@ -154,21 +164,31 @@ export function ChapterReaderView({
   onToggleChapterRead,
   completedActions,
   onToggleAction,
+  completedToday,
+  onToggleTodayAction,
   chapterNotes,
   onChapterNoteChange,
   readingScale,
   onReadingScaleChange,
+  simpleMode,
+  onToggleSimpleMode,
   theme,
   onToggleTheme,
   onOpenSearch,
   onOpenAccounting,
 }: ChapterReaderViewProps) {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [doTodayOpen, setDoTodayOpen] = useState(false);
   const { parts: bookParts, chapters: allChapters } = getBookData(language);
+  const plain = PLAIN_ENGLISH_DATA[language];
   const isAm = language === 'am';
 
   const chapter =
     allChapters.find((c) => c.number === activeChapter) ?? allChapters[0];
+  const plainGuide = plain.chapterGuides[chapter.number];
+  const todayDoneCount = plainGuide
+    ? plainGuide.doToday.filter((_, idx) => completedToday[`today-ch-${chapter.number}-${idx}`]).length
+    : 0;
   const part = bookParts.find((p) => p.id === chapter.partId);
   const isFirstInPart =
     allChapters.find((c) => c.partId === chapter.partId)?.number === chapter.number;
@@ -350,6 +370,20 @@ export function ChapterReaderView({
 
               <button
                 type="button"
+                onClick={onToggleSimpleMode}
+                aria-pressed={simpleMode}
+                className={`inline-flex items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  simpleMode
+                    ? 'border-[#10B981]/40 bg-[#10B981]/14 text-[#059669] dark:text-[#34D399]'
+                    : 'border-slate-200 bg-white text-[#475569] hover:border-slate-300 hover:text-[#0F172A] dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#8A8F98] dark:hover:border-white/[0.16] dark:hover:text-[#F7F8F8]'
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>{plain.chapterUi.simpleModeLabel}</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={onToggleTheme}
                 aria-label={
                   theme === 'dark'
@@ -392,12 +426,48 @@ export function ChapterReaderView({
               </h1>
             </header>
 
+            {/* Plain-English Summary Box (Top of Every Chapter) */}
+            {plainGuide ? (
+              <section
+                aria-label={plain.chapterUi.summaryTitle}
+                className="mt-6 rounded-[10px] border border-slate-200 border-l-2 border-l-[#10B981] bg-white p-5 dark:border-white/[0.08] dark:border-l-[#10B981] dark:bg-[#141518]"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#059669] dark:text-[#34D399]">
+                  <BookMarked className="h-3.5 w-3.5" />
+                  <span>{plain.chapterUi.summaryTitle}</span>
+                </div>
+                <ul className="mt-3 space-y-2">
+                  {plainGuide.summary.map((point) => (
+                    <li
+                      key={point}
+                      className={`flex items-start gap-2.5 leading-relaxed text-[#0F172A] dark:text-[#F7F8F8] ${
+                        readingScale === 'relaxed' ? 'text-[16px]' : 'text-sm'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#10B981]"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                {simpleMode ? (
+                  <p className="mt-3 border-t border-slate-200 pt-2.5 text-xs text-[#64748B] dark:border-white/[0.08] dark:text-[#8A8F98]">
+                    {plain.chapterUi.simpleModeActiveHint}
+                  </p>
+                ) : null}
+              </section>
+            ) : null}
+
             <div
               className={`mt-8 ${
                 readingScale === 'relaxed' ? 'text-[17px]' : 'text-[15.5px]'
               }`}
             >
-              {chapter.blocks.map((block, idx) => renderBlock(block, idx))}
+              {chapter.blocks
+                .filter((block) => (simpleMode ? block.type !== 'p' : true))
+                .map((block, idx) => renderBlock(block, idx))}
             </div>
 
             {chapter.number === 11 ||
@@ -427,6 +497,80 @@ export function ChapterReaderView({
             ) : null}
 
             {chapter.number === 15 ? <StoreStockLab language={language} /> : null}
+
+            {/* Do This Today Toggle Button & 3-Checkbox Panel (Bottom of Every Chapter) */}
+            {plainGuide ? (
+              <div className="mt-8">
+                <button
+                  type="button"
+                  onClick={() => setDoTodayOpen((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-3 rounded-[10px] border border-[#5E6AD2]/35 bg-[#5E6AD2]/10 px-4 py-3 text-left text-xs font-semibold text-[#5E6AD2] hover:bg-[#5E6AD2]/15 dark:text-[#A78BFA] transition-colors cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <CheckSquare className="h-4 w-4 shrink-0" />
+                    <span>
+                      {doTodayOpen || todayDoneCount > 0
+                        ? plain.chapterUi.doTodayButtonOpen
+                        : plain.chapterUi.doTodayButtonClosed}
+                    </span>
+                  </span>
+                  <span className="inline-flex items-center gap-2 font-mono text-[11px] tabular-nums">
+                    <span>{todayDoneCount}/3</span>
+                    {doTodayOpen || todayDoneCount > 0 ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
+                  </span>
+                </button>
+
+                {doTodayOpen || todayDoneCount > 0 ? (
+                  <section
+                    aria-label={plain.chapterUi.doTodayTitle}
+                    className="mt-3 rounded-[10px] border border-slate-200 border-t-2 border-t-[#5E6AD2] bg-white p-5 dark:border-white/[0.08] dark:border-t-[#5E6AD2] dark:bg-[#141518]"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+                        {plain.chapterUi.doTodayTitle}
+                      </h3>
+                      <span className="text-xs text-[#64748B] dark:text-[#8A8F98]">
+                        {plain.chapterUi.doTodayHint}
+                      </span>
+                    </div>
+
+                    <ul className="mt-3 space-y-2.5">
+                      {plainGuide.doToday.map((item, idx) => {
+                        const todayId = `today-ch-${chapter.number}-${idx}`;
+                        const checked = Boolean(completedToday[todayId]);
+                        return (
+                          <li key={todayId}>
+                            <label className="flex cursor-pointer items-start gap-3 rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => onToggleTodayAction(todayId)}
+                                className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#5E6AD2] cursor-pointer"
+                              />
+                              <span
+                                className={`leading-relaxed ${
+                                  readingScale === 'relaxed' ? 'text-[15.5px]' : 'text-sm'
+                                } ${
+                                  checked
+                                    ? 'line-through text-[#64748B] dark:text-[#5C616B]'
+                                    : 'text-[#0F172A] dark:text-[#F7F8F8]'
+                                }`}
+                              >
+                                {item}
+                              </span>
+                            </label>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ) : null}
+              </div>
+            ) : null}
 
             <section
               aria-label={isAm ? 'ይህን አሁን ያድርጉ የተግባር ዝርዝር' : 'Do This Now Action Checklist'}

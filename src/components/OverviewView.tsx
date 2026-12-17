@@ -1,10 +1,11 @@
-import { ArrowRight, BookOpen, Check, Circle, Clock, Moon, Search, Sun } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Circle, Clock, Compass, Moon, Search, Sun } from 'lucide-react';
 import {
   COVER_IMAGE,
   TOTAL_ACTION_COUNT,
   getActionId,
   getBookData,
 } from '../data/book';
+import { PLAIN_ENGLISH_DATA } from '../data/plainEnglishData';
 import type { ThemeMode } from '../hooks/useBookState';
 import type { BookLanguage } from '../types/book';
 import { EditorialImage } from './EditorialImage';
@@ -45,6 +46,7 @@ export function OverviewView({
   onOpenAccounting,
 }: OverviewViewProps) {
   const { meta, parts, chapters: allChapters, appendices } = getBookData(language);
+  const plain = PLAIN_ENGLISH_DATA[language];
   const resumeChapter = allChapters.find((c) => c.number === activeChapter) ?? allChapters[0];
   const isAm = language === 'am';
 
@@ -227,6 +229,109 @@ export function OverviewView({
           <p className="text-sm leading-[1.8] text-[#475569] dark:text-[#8A8F98]">
             {meta.prefaceParagraphs[1]}
           </p>
+        </div>
+      </section>
+
+      {/* Owner vs. Manager Reminder + 8-Point Plain-English Dashboard */}
+      <section className="border-b border-slate-200 py-10 dark:border-white/[0.08]">
+        <div className="rounded-[10px] border border-slate-200 border-l-2 border-l-[#5E6AD2] bg-white p-6 dark:border-white/[0.08] dark:border-l-[#5E6AD2] dark:bg-[#141518]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#5E6AD2] dark:text-[#A78BFA]">
+            <Compass className="h-3.5 w-3.5" />
+            <span>{plain.ownerVsManager.kicker}</span>
+          </div>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
+            {plain.ownerVsManager.title}
+          </h2>
+
+          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="rounded-[8px] border border-slate-200 bg-[#F8FAFC] p-4 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+              <p className="text-sm leading-relaxed text-[#0F172A] dark:text-[#F7F8F8]">
+                {plain.ownerVsManager.ownerRole}
+              </p>
+            </div>
+            <div className="rounded-[8px] border border-slate-200 bg-[#F8FAFC] p-4 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+              <p className="text-sm leading-relaxed text-[#0F172A] dark:text-[#F7F8F8]">
+                {plain.ownerVsManager.managerRole}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div className="rounded-[8px] border border-[#8B5CF6]/25 bg-[#8B5CF6]/8 px-4 py-3 text-xs leading-relaxed text-[#475569] dark:text-[#C8CDD5]">
+              <strong className="font-semibold text-[#7C3AED] dark:text-[#A78BFA]">
+                {plain.ownerVsManager.rule}
+              </strong>
+            </div>
+            <div className="rounded-[8px] border border-[#10B981]/25 bg-[#10B981]/8 px-4 py-3 text-xs leading-relaxed text-[#334155] dark:text-[#C8CDD5]">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#059669] dark:text-[#34D399]">
+                {plain.ownerVsManager.dailyQuestionLabel}:{' '}
+              </span>
+              <span className="font-medium text-[#0F172A] dark:text-[#F7F8F8]">
+                {plain.ownerVsManager.dailyQuestion}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8">
+          <div className="mb-5">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#64748B] dark:text-[#5C616B]">
+              {plain.eightPillarsHeader.kicker}
+            </p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
+              {plain.eightPillarsHeader.title}
+            </h2>
+            <p className="mt-1.5 max-w-3xl text-sm text-[#475569] dark:text-[#8A8F98]">
+              {plain.eightPillarsHeader.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {plain.eightPillars.map((pillar) => (
+              <div
+                key={pillar.id}
+                className="flex flex-col justify-between rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/[0.08] dark:bg-[#141518]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-medium text-[#64748B] dark:text-[#5C616B] tabular-nums">
+                      0{pillar.number}
+                    </span>
+                    <span className="inline-flex items-center rounded-full border border-[#8B5CF6]/30 bg-[#8B5CF6]/12 px-2 py-0.5 text-[11px] font-medium text-[#7C3AED] dark:text-[#A78BFA]">
+                      {pillar.shortTitle}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+                    {pillar.fullTitle}
+                  </h3>
+                  <ul className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#8A8F98]">
+                    {pillar.bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-1.5">
+                        <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#5E6AD2]" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-4 border-t border-slate-200 pt-3 dark:border-white/[0.08]">
+                  <p className="text-[11px] font-medium text-[#059669] dark:text-[#34D399]">
+                    {pillar.ruleLine}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => onSelectChapter(pillar.linkedChapter)}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#5E6AD2] hover:text-[#6E79E0] dark:text-[#A78BFA] cursor-pointer"
+                  >
+                    <span>
+                      {plain.eightPillarsHeader.openChapterLabel} {pillar.linkedChapter}
+                    </span>
+                    <ArrowRight className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

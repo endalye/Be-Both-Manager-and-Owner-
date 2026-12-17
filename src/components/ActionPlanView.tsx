@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import { TOTAL_ACTION_COUNT, getActionId, getBookData } from '../data/book';
+import { PLAIN_ENGLISH_DATA } from '../data/plainEnglishData';
 import type { BookLanguage, PartId } from '../types/book';
 
 interface ActionPlanViewProps {
@@ -31,8 +32,25 @@ export function ActionPlanView({
 }: ActionPlanViewProps) {
   const [partFilter, setPartFilter] = useState<PartId | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'completed'>('all');
+  const [weeklyDone, setWeeklyDone] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem('ownerManagerWeeklyOpsSales_v1');
+      return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ownerManagerWeeklyOpsSales_v1', JSON.stringify(weeklyDone));
+    } catch {
+      // ignore storage failure
+    }
+  }, [weeklyDone]);
 
   const { parts: bookParts, chapters: allChapters } = getBookData(language);
+  const plain = PLAIN_ENGLISH_DATA[language];
   const isAm = language === 'am';
   const completedTotal = Object.values(completedActions).filter(Boolean).length;
 
@@ -82,6 +100,86 @@ export function ActionPlanView({
           </div>
         </div>
       </header>
+
+      {/* Weekly Owner Habits: Operations (Point 4) & Sales/Marketing 4 Ps (Point 5) */}
+      <section className="mt-8 border-b border-slate-200 pb-8 dark:border-white/[0.08]">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-lg font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+              {plain.weeklyActionGroupsTitle}
+            </h2>
+            <p className="mt-1 text-xs text-[#475569] dark:text-[#8A8F98]">
+              {plain.weeklyActionGroupsSubtitle}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setWeeklyDone({})}
+            className="inline-flex items-center gap-1.5 rounded-[8px] border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#475569] hover:border-slate-300 hover:text-[#0F172A] dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#8A8F98] dark:hover:border-white/[0.16] dark:hover:text-[#F7F8F8] cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>{plain.weeklyResetLabel}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {plain.weeklyGroups.map((group) => {
+            const doneCount = group.items.filter((i) => weeklyDone[i.id]).length;
+            return (
+              <div
+                key={group.id}
+                className="rounded-[10px] border border-slate-200 border-t-2 border-t-[#5E6AD2] bg-white p-5 dark:border-white/[0.08] dark:border-t-[#5E6AD2] dark:bg-[#141518]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 dark:border-white/[0.08]">
+                  <div>
+                    <h3 className="text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+                      {group.title}
+                    </h3>
+                    <span className="font-mono text-[11px] text-[#7C3AED] dark:text-[#A78BFA]">
+                      {group.badge}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center rounded-full border border-[#10B981]/30 bg-[#10B981]/12 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#059669] dark:text-[#34D399] tabular-nums">
+                    {doneCount}/{group.items.length}
+                  </span>
+                </div>
+
+                <ul className="mt-3 space-y-2.5">
+                  {group.items.map((item) => {
+                    const checked = Boolean(weeklyDone[item.id]);
+                    return (
+                      <li key={item.id}>
+                        <label className="flex cursor-pointer items-start gap-3">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setWeeklyDone((prev) => ({
+                                ...prev,
+                                [item.id]: !prev[item.id],
+                              }))
+                            }
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#5E6AD2] cursor-pointer"
+                          />
+                          <span
+                            className={`text-xs leading-relaxed ${
+                              checked
+                                ? 'line-through text-[#64748B] dark:text-[#5C616B]'
+                                : 'text-[#0F172A] dark:text-[#F7F8F8]'
+                            }`}
+                          >
+                            {item.text}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1 rounded-[8px] border border-slate-200 bg-white p-1 dark:border-white/[0.08] dark:bg-[#141518]">

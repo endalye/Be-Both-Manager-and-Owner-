@@ -9,9 +9,11 @@ import {
   ChevronUp,
   RotateCcw,
   Sparkles,
+  Wallet,
   XCircle,
 } from 'lucide-react';
 import { ACCOUNTING_LAB_DATA } from '../data/accountingLabData';
+import { PLAIN_ENGLISH_DATA } from '../data/plainEnglishData';
 import type { BookLanguage } from '../types/book';
 
 interface AccountingLabViewProps {
@@ -37,6 +39,7 @@ export function AccountingLabView({
   onOpenAppendix,
 }: AccountingLabViewProps) {
   const data = ACCOUNTING_LAB_DATA[language];
+  const plain = PLAIN_ENGLISH_DATA[language];
   const isAm = language === 'am';
 
   // Completion status persisted in localStorage
@@ -55,6 +58,35 @@ export function AccountingLabView({
       // ignore storage failure
     }
   }, [labDone]);
+
+  // Point 2: Daily Cash-Flow Check & Money Rules Checklist
+  const [dailyCashIn, setDailyCashIn] = useState<string>('');
+  const [dailyCashOut, setDailyCashOut] = useState<string>('');
+  const [moneyRulesDone, setMoneyRulesDone] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem('ownerManagerMoneyRules_v1');
+      return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ownerManagerMoneyRules_v1', JSON.stringify(moneyRulesDone));
+    } catch {
+      // ignore storage failure
+    }
+  }, [moneyRulesDone]);
+
+  const parsedDailyIn = parseFloat(dailyCashIn);
+  const parsedDailyOut = parseFloat(dailyCashOut);
+  const hasDailyCashInputs =
+    dailyCashIn.trim() !== '' &&
+    dailyCashOut.trim() !== '' &&
+    !Number.isNaN(parsedDailyIn) &&
+    !Number.isNaN(parsedDailyOut);
+  const dailyNetCashFlow = hasDailyCashInputs ? parsedDailyIn - parsedDailyOut : null;
 
   // Section 00: The Owner's Financial Lab (3 Survival Calculators)
   const [salesInput, setSalesInput] = useState<string>('');
@@ -324,6 +356,136 @@ export function AccountingLabView({
           ))}
         </nav>
       </header>
+
+      {/* Point 2 · Money & Finance Plain-English Check */}
+      <section className="border-b border-slate-200 py-10 dark:border-white/[0.08]">
+        <div className="mb-6">
+          <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-[#059669] dark:text-[#34D399]">
+            <Wallet className="h-3.5 w-3.5" />
+            <span>{plain.accountingMoneyLab.kicker}</span>
+          </div>
+          <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
+            {plain.accountingMoneyLab.title}
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm text-[#475569] dark:text-[#8A8F98]">
+            {plain.accountingMoneyLab.subtitle}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="rounded-[10px] border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-white/[0.08] dark:bg-[#141518]">
+            <h3 className="text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+              {plain.accountingMoneyLab.dailyCheckTitle}
+            </h3>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="daily-cash-in"
+                  className="mb-1 block text-xs font-medium text-[#475569] dark:text-[#8A8F98]"
+                >
+                  {plain.accountingMoneyLab.cashInLabel}
+                </label>
+                <input
+                  id="daily-cash-in"
+                  type="number"
+                  min="0"
+                  inputMode="decimal"
+                  value={dailyCashIn}
+                  onChange={(e) => setDailyCashIn(e.target.value)}
+                  placeholder={isAm ? '25000' : '2500'}
+                  className="w-full rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8] tabular-nums"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="daily-cash-out"
+                  className="mb-1 block text-xs font-medium text-[#475569] dark:text-[#8A8F98]"
+                >
+                  {plain.accountingMoneyLab.cashOutLabel}
+                </label>
+                <input
+                  id="daily-cash-out"
+                  type="number"
+                  min="0"
+                  inputMode="decimal"
+                  value={dailyCashOut}
+                  onChange={(e) => setDailyCashOut(e.target.value)}
+                  placeholder={isAm ? '18000' : '1800'}
+                  className="w-full rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3 py-2 font-mono text-sm text-[#0F172A] focus:border-[#5E6AD2] focus:outline-none dark:border-white/[0.08] dark:bg-[#0D0E11] dark:text-[#F7F8F8] tabular-nums"
+                />
+              </div>
+            </div>
+
+            <div className="mt-3 flex items-center justify-between rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+              <span className="text-xs font-medium text-[#475569] dark:text-[#8A8F98]">
+                {plain.accountingMoneyLab.netFlowLabel}:
+              </span>
+              <span
+                className={`font-mono text-lg font-semibold tabular-nums ${
+                  dailyNetCashFlow === null
+                    ? 'text-[#64748B] dark:text-[#8A8F98]'
+                    : dailyNetCashFlow >= 0
+                      ? 'text-[#059669] dark:text-[#34D399]'
+                      : 'text-[#DC2626] dark:text-[#F87171]'
+                }`}
+              >
+                {dailyNetCashFlow === null ? '--' : formatMoney(dailyNetCashFlow)}
+              </span>
+            </div>
+
+            <div className="mt-4 border-t border-slate-200 pt-4 dark:border-white/[0.08]">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.05em] text-[#7C3AED] dark:text-[#A78BFA]">
+                {plain.accountingMoneyLab.revenueVsProfitTitle}
+              </h4>
+              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#475569] dark:text-[#8A8F98]">
+                {plain.accountingMoneyLab.revenueVsProfitBullets.map((item) => (
+                  <li key={item} className="flex items-start gap-1.5">
+                    <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8B5CF6]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="rounded-[10px] border border-slate-200 bg-white p-5 lg:col-span-7 dark:border-white/[0.08] dark:bg-[#141518]">
+            <h3 className="text-sm font-semibold text-[#0F172A] dark:text-[#F7F8F8]">
+              {plain.accountingMoneyLab.rulesTitle}
+            </h3>
+            <ul className="mt-3 space-y-2.5">
+              {plain.accountingMoneyLab.rulesChecklist.map((rule) => {
+                const checked = Boolean(moneyRulesDone[rule.id]);
+                return (
+                  <li key={rule.id}>
+                    <label className="flex cursor-pointer items-start gap-3 rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setMoneyRulesDone((prev) => ({
+                            ...prev,
+                            [rule.id]: !prev[rule.id],
+                          }))
+                        }
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#10B981] cursor-pointer"
+                      />
+                      <span
+                        className={`text-sm leading-relaxed ${
+                          checked
+                            ? 'line-through text-[#64748B] dark:text-[#5C616B]'
+                            : 'text-[#0F172A] dark:text-[#F7F8F8]'
+                        }`}
+                      >
+                        {rule.text}
+                      </span>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </section>
 
       {/* Section 00: The Owner's Financial Lab (Jargon Buster + 3 Survival Calculators) */}
       <section

@@ -24,13 +24,17 @@ export default function App() {
     setOwnerName,
     readChapters,
     completedActions,
+    completedToday,
     chapterNotes,
     activeChapter,
     setActiveChapter,
     readingScale,
     setReadingScale,
+    simpleMode,
+    toggleSimpleMode,
     toggleChapterRead,
     toggleAction,
+    toggleTodayAction,
     setChapterNote,
     readCount,
     completedActionCount,
@@ -105,10 +109,14 @@ export default function App() {
           onToggleChapterRead={toggleChapterRead}
           completedActions={completedActions}
           onToggleAction={toggleAction}
+          completedToday={completedToday}
+          onToggleTodayAction={toggleTodayAction}
           chapterNotes={chapterNotes}
           onChapterNoteChange={setChapterNote}
           readingScale={readingScale}
           onReadingScaleChange={setReadingScale}
+          simpleMode={simpleMode}
+          onToggleSimpleMode={toggleSimpleMode}
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenSearch={() => setSearchOpen(true)}

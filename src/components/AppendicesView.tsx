@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Download, Plus, RotateCcw, Trash2 } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpenCheck,
+  Download,
+  Plus,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+  Wrench,
+} from 'lucide-react';
 import { getBookData } from '../data/book';
+import { PLAIN_ENGLISH_DATA } from '../data/plainEnglishData';
 import type { BookLanguage } from '../types/book';
 
 interface AppendicesViewProps {
@@ -433,15 +443,32 @@ export function AppendicesView({
   onOpenChapter,
 }: AppendicesViewProps) {
   const { appendices } = getBookData(language);
+  const plain = PLAIN_ENGLISH_DATA[language];
   const isEn = language === 'en';
   const monthlyItems = isEn ? MONTHLY_CHECKLIST_EN : MONTHLY_CHECKLIST_AM;
   const defaults = getDefaultTemplates(language);
 
   const [selectedId, setSelectedId] = useState<string>(initialAppendixId || 'app-a');
+  const [legalToolsDone, setLegalToolsDone] = useState<Record<string, boolean>>(() => {
+    try {
+      const raw = localStorage.getItem('ownerManagerLegalToolsChecks_v1');
+      return raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
+    } catch {
+      return {};
+    }
+  });
   const [stored, setStored] = useState<{ lang: BookLanguage; templates: TemplatesData }>(() => ({
     lang: language,
     templates: loadTemplates(language),
   }));
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ownerManagerLegalToolsChecks_v1', JSON.stringify(legalToolsDone));
+    } catch {
+      // ignore storage errors
+    }
+  }, [legalToolsDone]);
 
   useEffect(() => {
     if (initialAppendixId) setSelectedId(initialAppendixId);
@@ -750,10 +777,222 @@ export function AppendicesView({
                 );
               })}
             </div>
+
+            <div className="mt-4 border-t border-slate-200 pt-3 space-y-1 dark:border-white/[0.08]">
+              <button
+                type="button"
+                onClick={() => setSelectedId('legal-tools')}
+                className={`flex w-full items-center gap-2 rounded-[8px] px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
+                  selectedId === 'legal-tools'
+                    ? 'border border-[#10B981]/35 bg-[#10B981]/12 font-semibold text-[#059669] dark:text-[#34D399]'
+                    : 'border border-transparent text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] dark:text-[#8A8F98] dark:hover:bg-[#141518] dark:hover:text-[#F7F8F8]'
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{plain.appendicesExtras.tabLegalToolsLabel}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedId('glossary')}
+                className={`flex w-full items-center gap-2 rounded-[8px] px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
+                  selectedId === 'glossary'
+                    ? 'border border-[#5E6AD2]/35 bg-[#5E6AD2]/12 font-semibold text-[#5E6AD2] dark:text-[#A78BFA]'
+                    : 'border border-transparent text-[#475569] hover:bg-slate-50 hover:text-[#0F172A] dark:text-[#8A8F98] dark:hover:bg-[#141518] dark:hover:text-[#F7F8F8]'
+                }`}
+              >
+                <BookOpenCheck className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{plain.appendicesExtras.tabGlossaryLabel}</span>
+              </button>
+            </div>
           </div>
         </aside>
 
         <main className="lg:col-span-9">
+          {/* Quick Mode Switcher Bar */}
+          <div className="mb-6 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (selectedId === 'legal-tools' || selectedId === 'glossary') {
+                  setSelectedId('app-a');
+                }
+              }}
+              className={`rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                selectedId !== 'legal-tools' && selectedId !== 'glossary'
+                  ? 'border-[#5E6AD2] bg-[#5E6AD2] text-white'
+                  : 'border-slate-200 bg-white text-[#475569] hover:border-slate-300 dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#8A8F98]'
+              }`}
+            >
+              {plain.appendicesExtras.tabTemplatesLabel}
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedId('legal-tools')}
+              className={`inline-flex items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                selectedId === 'legal-tools'
+                  ? 'border-[#10B981] bg-[#10B981] text-white'
+                  : 'border-slate-200 bg-white text-[#475569] hover:border-slate-300 dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#8A8F98]'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5" />
+              <span>{plain.appendicesExtras.tabLegalToolsLabel}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedId('glossary')}
+              className={`inline-flex items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                selectedId === 'glossary'
+                  ? 'border-[#8B5CF6] bg-[#8B5CF6] text-white'
+                  : 'border-slate-200 bg-white text-[#475569] hover:border-slate-300 dark:border-white/[0.08] dark:bg-[#141518] dark:text-[#8A8F98]'
+              }`}
+            >
+              <BookOpenCheck className="h-3.5 w-3.5" />
+              <span>{plain.appendicesExtras.tabGlossaryLabel}</span>
+            </button>
+          </div>
+
+          {selectedId === 'legal-tools' ? (
+            <div className="space-y-6">
+              <div className="rounded-[10px] border border-slate-200 border-t-2 border-t-[#10B981] bg-white p-6 dark:border-white/[0.08] dark:border-t-[#10B981] dark:bg-[#141518]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-white/[0.08]">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#059669] dark:text-[#34D399]">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      <span>{plain.appendicesExtras.legalTitle}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-[#475569] dark:text-[#8A8F98]">
+                      {plain.appendicesExtras.legalSubtitle}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenChapter(21)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#5E6AD2] hover:text-[#6E79E0] dark:text-[#A78BFA] cursor-pointer"
+                  >
+                    <span>{isEn ? 'Open Chapter 21' : 'ምዕራፍ 21ን ክፈት'}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <ul className="mt-4 space-y-2.5">
+                  {plain.appendicesExtras.legalChecklist.map((item) => {
+                    const checked = Boolean(legalToolsDone[item.id]);
+                    return (
+                      <li key={item.id}>
+                        <label className="flex cursor-pointer items-start gap-3 rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setLegalToolsDone((prev) => ({
+                                ...prev,
+                                [item.id]: !prev[item.id],
+                              }))
+                            }
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#10B981] cursor-pointer"
+                          />
+                          <span
+                            className={`text-sm leading-relaxed ${
+                              checked
+                                ? 'line-through text-[#64748B] dark:text-[#5C616B]'
+                                : 'text-[#0F172A] dark:text-[#F7F8F8]'
+                            }`}
+                          >
+                            {item.text}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-4 text-xs font-medium text-[#D97706] dark:text-[#FBBF24]">
+                  {plain.appendicesExtras.legalRule}
+                </p>
+              </div>
+
+              <div className="rounded-[10px] border border-slate-200 border-t-2 border-t-[#5E6AD2] bg-white p-6 dark:border-white/[0.08] dark:border-t-[#5E6AD2] dark:bg-[#141518]">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-white/[0.08]">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#5E6AD2] dark:text-[#A78BFA]">
+                      <Wrench className="h-3.5 w-3.5" />
+                      <span>{plain.appendicesExtras.toolsTitle}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-[#475569] dark:text-[#8A8F98]">
+                      {plain.appendicesExtras.toolsSubtitle}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onOpenChapter(22)}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#5E6AD2] hover:text-[#6E79E0] dark:text-[#A78BFA] cursor-pointer"
+                  >
+                    <span>{isEn ? 'Open Chapter 22' : 'ምዕራፍ 22ን ክፈት'}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <ul className="mt-4 space-y-2.5">
+                  {plain.appendicesExtras.toolsChecklist.map((item) => {
+                    const checked = Boolean(legalToolsDone[item.id]);
+                    return (
+                      <li key={item.id}>
+                        <label className="flex cursor-pointer items-start gap-3 rounded-[8px] border border-slate-200 bg-[#F8FAFC] px-3.5 py-2.5 dark:border-white/[0.08] dark:bg-[#0D0E11]">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() =>
+                              setLegalToolsDone((prev) => ({
+                                ...prev,
+                                [item.id]: !prev[item.id],
+                              }))
+                            }
+                            className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#5E6AD2] cursor-pointer"
+                          />
+                          <span
+                            className={`text-sm leading-relaxed ${
+                              checked
+                                ? 'line-through text-[#64748B] dark:text-[#5C616B]'
+                                : 'text-[#0F172A] dark:text-[#F7F8F8]'
+                            }`}
+                          >
+                            {item.text}
+                          </span>
+                        </label>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mt-4 text-xs font-medium text-[#059669] dark:text-[#34D399]">
+                  {plain.appendicesExtras.toolsRule}
+                </p>
+              </div>
+            </div>
+          ) : selectedId === 'glossary' ? (
+            <div className="rounded-[10px] border border-slate-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#141518]">
+              <div className="border-b border-slate-200 pb-4 dark:border-white/[0.08]">
+                <h1 className="text-2xl font-semibold tracking-tight text-[#0F172A] dark:text-[#F7F8F8]">
+                  {plain.appendicesExtras.glossaryTitle}
+                </h1>
+                <p className="mt-1.5 text-sm text-[#475569] dark:text-[#8A8F98]">
+                  {plain.appendicesExtras.glossarySubtitle}
+                </p>
+              </div>
+
+              <div className="mt-4 divide-y divide-slate-200 dark:divide-white/[0.08]">
+                {plain.appendicesExtras.glossary.map((entry) => (
+                  <div key={entry.term} className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12">
+                    <div className="font-mono text-sm font-semibold text-[#7C3AED] sm:col-span-4 dark:text-[#A78BFA]">
+                      {entry.term}
+                    </div>
+                    <div className="text-sm leading-relaxed text-[#334155] sm:col-span-8 dark:text-[#C8CDD5]">
+                      {entry.plainDefinition}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <>
           <header className="border-b border-slate-200 pb-5 dark:border-white/[0.08]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="font-mono text-xs font-medium text-[#64748B] dark:text-[#5C616B]">
@@ -1683,6 +1922,8 @@ export function AppendicesView({
               </div>
             ) : null}
           </div>
+            </>
+          )}
         </main>
       </div>
     </div>
